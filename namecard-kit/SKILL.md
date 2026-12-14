@@ -56,7 +56,7 @@ node scripts/render.mjs output                                         # final: 
 python3 scripts/package.py output [--copy-to ~/Downloads/namecards]    # zips for download
 ```
 
-Write `card.config.json` next to the logo and photos (paths are relative to it). Start from `card.config.example.json`; a full working sample is `examples/kettlebloom/` (two-sided), and `examples/brand-swap/` has a one-sided card with front QR codes and a logo-led back.
+Write `card.config.json` next to the logo and photos (paths are relative to it). Start from `card.config.example.json`; a full working sample is `examples/sg-coffee/` (two-sided, a Singapore coffee roastery), and `examples/brand-swap/` has a one-sided card with front QR codes and a logo-led back.
 
 **Check before showing anything:** look at every `output/*/preview/*.png`; nothing may run into the window or past the safe area (shorten a title or use an alias if needed). Decode every QR with `zxingcpp.read_barcodes` on `png/*-front.png`, `png/*-back.png` and `png/*-contact-qr.png`: each must decode to its URL or to the compact vCard.
 

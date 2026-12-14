@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Your Business Name",
-    "contact_org": "Your Business Name Pte Ltd",
+    "contact_org": "Your Business Name Pte. Ltd.",
     "website": "https://yourbusiness.example",
     "logo_light": "brand/logo-light.png",
     "logo_dark": "brand/logo-dark.png",
@@ -18,14 +18,14 @@
       "name": "Alex Example",
       "title": "Founder",
       "email": "alex@yourbusiness.example",
-      "phone": "+1 202 555 0100",
+      "phone": "+65 8000 0100",
       "photo": "photos/alex.png"
     },
     {
       "name": "Sam Sample",
       "title": "Operations Lead",
       "email": "sam@yourbusiness.example",
-      "phone": "+1 202 555 0101"
+      "phone": "+65 8000 0101"
     }
   ],
   "print": {

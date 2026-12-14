@@ -8,9 +8,9 @@ site/
   index.html         (redirects to your main website)
   card/
     .htaccess        (Apache, cPanel, most WordPress hosts: same rules)
-    maya-lindqvist/
+    lim-jia-hui/
       index.html     (the live digital card)
-      maya-lindqvist.vcf
+      lim-jia-hui.vcf
     ...
 ```
 

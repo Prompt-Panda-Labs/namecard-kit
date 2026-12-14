@@ -1,5 +1,5 @@
 // Builds the README media (stills, GIF frames, demo videos) from rendered example output.
-// Usage: node tools/make_media.mjs <kettlebloom-output> <tidewell-output> <petal-output> <docsDir> <workDir>
+// Usage: node tools/make_media.mjs <sg-coffee-output> <aircon-output> <florist-output> <docsDir> <workDir>
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,10 @@ const FONTS = `@font-face{font-family:H;src:url(${font('SpaceGrotesk-Bold.woff2'
 @font-face{font-family:M;src:url(${font('JetBrainsMono-Regular.woff2')});font-weight:400}
 @font-face{font-family:M;src:url(${font('JetBrainsMono-Bold.woff2')});font-weight:700}`;
 const DESK = 'background:radial-gradient(90% 100% at 50% 0%,#232a45,#0b0f1c)';
-const P = ['maya-lindqvist', 'daniel-osei', 'aiko-tanaka-brooks'];
+const P = JSON.parse(fs.readFileSync(path.join(KB, 'manifest.json'), 'utf8')).people;
+const BRAND = JSON.parse(fs.readFileSync(path.resolve('tools/demo_brand.json'), 'utf8'));
+const TWS = JSON.parse(fs.readFileSync(path.join(TW, 'manifest.json'), 'utf8')).people[0];
+const PPS = JSON.parse(fs.readFileSync(path.join(PP, 'manifest.json'), 'utf8')).people[0];
 const png = (root, slug, n) => img(path.join(root, slug, 'png', `${n}.png`));
 const prev = (root, slug, n) => img(path.join(root, slug, 'preview', `${n}.png`));
 const card = (src, w, extra = '') => `<img src="${src}" style="width:${w}px;border-radius:${w / 50}px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);${extra}">`;
@@ -62,7 +65,7 @@ await still(path.join(DOCS, 'images', 'themes.png'), 1800, 520, `<div style="dis
  ${['midnight', 'gradient', 'paper'].map((t) => `<div>${card(png(KB, P[0], `${t}-front`), 540)}${label(t)}</div>`).join('')}</div>`, 1.5);
 
 // 4) brand swap
-const BS = [[KB, P[0], 'midnight', 'Kettlebloom Coffee Co.'], [TW, 'rosa-delgado', 'gradient', 'Tidewell Plumbing'], [PP, 'jun-park', 'paper', 'Petal & Pine']];
+const BS = [[KB, P[0], 'midnight', BRAND.name], [TW, TWS, 'gradient', 'Breezeway Aircon'], [PP, PPS, 'paper', 'Orchid Lane Florist']];
 await still(path.join(DOCS, 'images', 'brand-swap.png'), 1800, 520, `<div style="display:flex;gap:40px;justify-content:center;align-items:center;height:100%">
  ${BS.map(([r, s, t, n]) => `<div>${card(png(r, s, `${t}-front`), 540)}${label(n)}</div>`).join('')}</div>`, 1.5);
 
@@ -74,13 +77,13 @@ await still(path.join(DOCS, 'images', 'backs.png'), 1800, 520, `<div style="disp
 
 // 5b) one-sided vs two-sided, front QR codes, logo-led back
 await still(path.join(DOCS, 'images', 'card-options.png'), 1800, 520, `<div style="display:flex;gap:40px;justify-content:center;align-items:center;height:100%">
- <div>${card(png(PP, 'jun-park', 'paper-front'), 540)}${label('One-sided, QR codes on the front')}</div>
- <div>${card(png(TW, 'rosa-delgado', 'gradient-back'), 540)}${label('Back with services, no QR')}</div>
- <div>${card(png(KB, P[1], 'paper-back'), 540)}${label('Back with QR codes + hours')}</div></div>`, 1.5);
+ <div>${card(png(PP, PPS, 'paper-front'), 540)}${label('One-sided, QR codes on the front')}</div>
+ <div>${card(png(TW, TWS, 'gradient-back'), 540)}${label('Back with services, no QR')}</div>
+ <div>${card(png(KB, P[1], 'paper-back'), 540)}${label('Back with QR codes + opening hours')}</div></div>`, 1.5);
 
 // 6) phones
 await still(path.join(DOCS, 'images', 'digital-cards.png'), 1800, 1000, `<div style="display:flex;gap:70px;justify-content:center;align-items:center;height:100%">
- ${phone(prev(KB, P[0], 'wallpaper-iphone'), 380)}${phone(prev(KB, P[1], 'wallpaper-iphone'), 380)}${phone(prev(TW, 'rosa-delgado', 'wallpaper-iphone'), 380)}</div>`);
+ ${phone(prev(KB, P[0], 'wallpaper-iphone'), 380)}${phone(prev(KB, P[1], 'wallpaper-iphone'), 380)}${phone(prev(TW, TWS, 'wallpaper-iphone'), 380)}</div>`);
 
 // 7) workflow diagram
 const box = (x, y, w, h, title, sub, c) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="18" fill="#111a33" stroke="${c}" stroke-width="2"/>
@@ -178,10 +181,11 @@ await record('digital-card-demo', 1280, 720, `<html><head><style>${FONTS}body{ma
 
 // "how it works" mock-up: chat request -> cards appear -> print + phone
 const chat = [
-  ['you', 'Make name cards for my team at Kettlebloom Coffee Co. Brand colours #B45309 and #7C2D12, logo attached.'],
-  ['you', 'Maya Lindqvist, Founder & Head Roaster, maya@kettlebloom.example, +1 202 555 0142 (photo attached)'],
-  ['you', 'Aiko Tanaka-Brooks, Wholesale & Partnerships Lead, no photo'],
-  ['claude', 'Done. 3 people × 3 designs: print PDFs with bleed, scan-to-save QR cards, digital cards and a website folder.'],
+  ['you', `Make name cards for my team at ${BRAND.name}. Brand kit attached.`],
+  ['claude', 'Happy to! Is it a two-sided card, or one side only?'],
+  ['you', 'Two-sided. Back: our tagline, opening hours, and QR codes for Instagram, bean orders and Google Maps.'],
+  ['you', `Lim Jia Hui, Founder & Head Roaster, jiahui@${BRAND.domain}, +65 8000 0142, photo attached. Priya Nair has no photo.`],
+  ['claude', 'Here is the preview: 3 people × 3 themes, print PDFs, iPhone + Android wallpapers and live cards. Happy with it?'],
 ];
 await record('how-it-works', 1280, 720, `<html><head><style>${FONTS}body{margin:0;${DESK};height:720px;overflow:hidden;font-family:B;color:#F8FAFC}
  .chat{position:absolute;left:50px;top:60px;width:520px;display:flex;flex-direction:column;gap:14px}
@@ -209,7 +213,7 @@ await record('how-it-works', 1280, 720, `<html><head><style>${FONTS}body{margin:
     for (let i = 0; i <= text.length; i += 3) { await p.evaluate((t) => { document.getElementById('cur').innerHTML = t + '<span class="cur"></span>'; }, text.slice(0, i)); await p.waitForTimeout(who === 'you' ? 28 : 22); }
     await p.evaluate((t) => { const c = document.getElementById('cur'); c.textContent = t; c.removeAttribute('id'); }, text);
     await p.waitForTimeout(who === 'you' ? 500 : 300);
-    if (who === 'you' && text.startsWith('Aiko')) await p.waitForTimeout(700);
+    if (who === 'you' && text.startsWith('Lim')) await p.waitForTimeout(700);
   }
   for (const id of ['t1', 'c1', 'c2', 'c3', 't2', 'ph']) {
     await p.evaluate((id) => { const el = document.getElementById(id); el.classList.add('on'); if (el.tagName === 'IMG') el.style.transform = el.style.transform.replace('translateY(30px) ', ''); }, id);

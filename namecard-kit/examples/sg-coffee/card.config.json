@@ -1,0 +1,100 @@
+{
+  "brand": {
+    "name": "Kopi Kettle Roasters",
+    "website": "https://kopikettle.example",
+    "logo_light": "assets/logo-light.png",
+    "logo_dark": "assets/logo-dark.png",
+    "mark": "assets/mark.png",
+    "colors": {
+      "primary": "#B91C1C",
+      "secondary": "#78350F",
+      "dark": "#1A1210",
+      "light": "#FBF5EC"
+    }
+  },
+  "people": [
+    {
+      "name": "Lim Jia Hui",
+      "given_name": "Jia Hui",
+      "family_name": "Lim",
+      "title": "Founder & Head Roaster",
+      "email": "jiahui@kopikettle.example",
+      "phone": "+65 8000 0142",
+      "photo": "assets/jiahui-cutout.png"
+    },
+    {
+      "name": "Muhammad Faris",
+      "given_name": "Muhammad",
+      "family_name": "Faris",
+      "title": "Café Manager",
+      "email": "faris@kopikettle.example",
+      "phone": "+65 8000 0167",
+      "photo": "assets/faris-photo.jpg"
+    },
+    {
+      "name": "Priya Nair",
+      "title": "Wholesale & Kopitiam Partnerships",
+      "email": "priya@kopikettle.example",
+      "phone": "+65 8000 0189",
+      "links": [
+        {
+          "label": "LinkedIn",
+          "icon": "linkedin",
+          "url": "https://kopikettle.example/priya-linkedin"
+        },
+        {
+          "label": "Wholesale enquiry",
+          "icon": "calendar",
+          "url": "https://kopikettle.example/wholesale"
+        }
+      ]
+    }
+  ],
+  "print": {
+    "sides": "double",
+    "size": "sg",
+    "bleed_mm": 2,
+    "safe_mm": 4,
+    "png_dpi": 600
+  },
+  "front": {
+    "show_website": true
+  },
+  "back": {
+    "heading": "Small-batch kopi, roasted the old-school way",
+    "lines": [
+      "Open daily 7am – 6pm · 18 Kopitiam Lane #01-08"
+    ]
+  },
+  "links": [
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://kopikettle.example/instagram"
+    },
+    {
+      "label": "Order beans",
+      "icon": "shop",
+      "url": "https://kopikettle.example/order"
+    },
+    {
+      "label": "Find us",
+      "icon": "map",
+      "url": "https://kopikettle.example/map"
+    }
+  ],
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ],
+    "window_style": "hud"
+  },
+  "digital": {
+    "theme": "midnight",
+    "whatsapp": true,
+    "whatsapp_text": "Hi! I'm enquiring about ",
+    "base_url": "https://kopikettle.example/card"
+  }
+}

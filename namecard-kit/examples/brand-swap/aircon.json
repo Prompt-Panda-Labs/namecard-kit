@@ -1,0 +1,52 @@
+{
+  "brand": {
+    "name": "Breezeway Aircon",
+    "contact_org": "Breezeway Aircon Services",
+    "website": "https://breezeway.example",
+    "colors": {
+      "primary": "#1D4ED8",
+      "secondary": "#0D9488",
+      "dark": "#06121F",
+      "light": "#F1F7FB"
+    }
+  },
+  "people": [
+    {
+      "name": "Rajesh Kumar",
+      "title": "Owner & Lead Technician",
+      "email": "rajesh@breezeway.example",
+      "phone": "+65 8000 0114"
+    }
+  ],
+  "print": {
+    "sides": "double",
+    "size": "sg"
+  },
+  "back": {
+    "heading": "Cool homes, honest quotes",
+    "lines": [
+      "Servicing · Chemical wash · Installation · Gas top-up",
+      "HDB, condo & landed · Same-week appointments"
+    ],
+    "qr": []
+  },
+  "links": [
+    {
+      "label": "Book a visit",
+      "icon": "calendar",
+      "url": "https://breezeway.example/book"
+    }
+  ],
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ],
+    "window_style": "clean",
+    "grid": false
+  },
+  "digital": {
+    "theme": "midnight"
+  }
+}

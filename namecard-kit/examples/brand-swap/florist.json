@@ -1,0 +1,67 @@
+{
+  "brand": {
+    "name": "Orchid Lane",
+    "contact_org": "Orchid Lane Florist",
+    "website": "https://orchidlane.example",
+    "colors": {
+      "primary": "#BE185D",
+      "secondary": "#15803D",
+      "dark": "#1A0F14",
+      "light": "#FDF6F8"
+    }
+  },
+  "people": [
+    {
+      "name": "Nur Aisyah",
+      "given_name": "Nur Aisyah",
+      "family_name": "",
+      "title": "Florist & Owner",
+      "email": "aisyah@orchidlane.example",
+      "phone": "+65 8000 0123"
+    }
+  ],
+  "print": {
+    "sides": "single",
+    "size": "sg"
+  },
+  "front": {
+    "qr": [
+      {
+        "url": "contact"
+      },
+      {
+        "label": "Shop",
+        "url": "https://orchidlane.example/shop"
+      }
+    ],
+    "extra": [
+      {
+        "icon": "map",
+        "text": "7 Orchid Lane #01-02"
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://orchidlane.example/instagram"
+    },
+    {
+      "label": "Shop",
+      "icon": "shop",
+      "url": "https://orchidlane.example/shop"
+    }
+  ],
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ],
+    "window_style": "clean"
+  },
+  "digital": {
+    "theme": "midnight"
+  }
+}

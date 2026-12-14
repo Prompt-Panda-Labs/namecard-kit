@@ -4,7 +4,7 @@
 
 ![Team name cards, print + phone, in one go](docs/images/hero.png)
 
-You run a café, a studio, a plumbing business or a one-person consultancy. You need name cards that look like a design agency made them, and a digital card people can save to their phone in one scan. You don't want to fight with design software or pay per card.
+You run a kopi roastery, a hawker-to-café upgrade, an aircon servicing business, a florist or a one-person consultancy. You need name cards that look like a design agency made them, and a digital card people can save to their phone in one scan. You don't want to fight with design software or pay per card.
 
 `namecard-kit` is a free [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Claude interviews you like a designer would (one- or two-sided? what goes on the front and back? your brand kit, any style references?), shows you the design for sign-off, then delivers three things for every person on your team:
 
@@ -40,11 +40,15 @@ The design adapts to what you have, so every card looks intentional:
 
 ![Photo modes cycling](docs/gifs/photo-modes.gif)
 
+### Made for Singapore (and anywhere else)
+
+The demo is a fictional Singapore kopi roastery, Kopi Kettle Roasters: +65 numbers, a 90 x 54 mm card (the local standard), opening hours and a unit number on the back, and a WhatsApp button that opens a chat with a friendly opener already typed. US, EU, Japan and Australia sizes are built in too.
+
 ### Your brand, not ours
 
 Two colours and (optionally) a logo. Everything else, from the three card designs to the phone page, is generated from them. No logo yet? Your business name becomes a clean wordmark.
 
-![The same layout for a coffee shop, a plumber and a florist](docs/gifs/brand-swap.gif)
+![The same layout for a kopi roastery, an aircon service and a florist](docs/gifs/brand-swap.gif)
 
 ![Three businesses side by side](docs/images/brand-swap.png)
 
@@ -129,7 +133,7 @@ flowchart LR
 2. Add it as a skill: see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (Skills must be turned on, along with code execution).
 3. Start a chat and say something like:
 
-> Make name cards for my team at *Your Business*. Brand kit attached.
+> Make name cards for my team at Kopi Kettle Roasters. Brand kit attached.
 
 Claude takes it from there: it asks whether the card is one- or two-sided, collects each person's details, checks what you want on the front and back, looks at your brand kit and any style references, asks which socials to show, where to host the live card and where to save the files, and shows you a preview before making the final files.
 
@@ -148,11 +152,11 @@ Then ask Claude Code to make name cards for your team.
 cd namecard-kit
 pip install segno pypdf pillow
 npm i playwright            # uses your installed Chrome; otherwise: npx playwright install chromium
-python3 scripts/build.py --config examples/kettlebloom/card.config.json --out output
+python3 scripts/build.py --config examples/sg-coffee/card.config.json --out output
 node scripts/render.mjs output --preview     # quick look
 node scripts/render.mjs output               # final print files
 python3 scripts/package.py output            # zips in output/downloads/
-open output/maya-lindqvist/preview/midnight.png
+open output/lim-jia-hui/preview/midnight.png
 ```
 
 Copy `card.config.example.json`, fill in your details and run the same two commands.
@@ -196,8 +200,8 @@ namecard-kit/                   <- the skill (this folder is what the zip contai
   scripts/cutout.py             optional: remove a photo's background
   scripts/package.py            zips per person + website folder, optional copy to Downloads
   assets/fonts/                 Space Grotesk, Inter, JetBrains Mono (SIL OFL)
-  examples/kettlebloom/         full sample: fictional coffee shop, 3 people
-  examples/brand-swap/          two more fictional brands: one-sided card, logo-led back, no logo
+  examples/sg-coffee/           full sample: fictional Singapore coffee roastery, 3 people
+  examples/brand-swap/          a Singapore aircon service and florist: one-sided card, logo-led back, no logo
 examples/sample-output/         what the sample produces (PDFs, previews, digital card)
 docs/                           printing and hosting guides, images, GIFs, videos
 tools/                          scripts that made the demo assets and media
@@ -217,7 +221,7 @@ dist/namecard-kit.zip           the downloadable skill
 
 ## Ideas for small businesses and solopreneurs
 
-- Print a **save-contact QR card** and stand it by your till or on your market stall.
+- Print a **save-contact QR card** and stand it by your till, your kopi counter or your pasar malam stall.
 - Put your digital card link in your **Instagram bio** and **email signature**.
 - Write it to an **NFC sticker** on the back of your phone.
 - Onboarding someone new? Add one line to the config and rebuild: same look, ready on day one.
@@ -227,7 +231,7 @@ dist/namecard-kit.zip           the downloadable skill
 - Layout ideas and inspiration from the `business-card` skill in [lovstudio/skills](https://github.com/lovstudio/skills) (MIT). Thank you!
 - QR codes by [segno](https://github.com/heuer/segno); PDFs tidied with [pypdf](https://github.com/py-pdf/pypdf); rendering by [Playwright](https://playwright.dev).
 - Fonts: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), [Inter](https://github.com/rsms/inter), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), all under the SIL Open Font License 1.1.
-- All people, businesses, phone numbers, emails and illustrations in the examples are fictional. Phone numbers use the 555-01xx range reserved for fiction and websites use the reserved `.example` domain.
+- The demos are set in Singapore: **Kopi Kettle Roasters** (a small-batch kopi roastery and café), **Breezeway Aircon** and **Orchid Lane Florist**. All people, businesses, addresses, phone numbers, emails and illustrations are fictional; the +65 numbers are made up for the demo and must not be dialled, and the websites use the reserved `.example` domain.
 
 ## License
 
