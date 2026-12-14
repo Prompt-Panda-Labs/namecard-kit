@@ -1,13 +1,16 @@
 // Render every built card kit: 600 dpi PNGs, print-ready PDFs (trim + bleed), spot-gloss masks,
 // preview sheets, phone screenshots and a phone wallpaper.
-// Usage: node scripts/render.mjs [outputDir]          Needs: npm i playwright  (uses local Chrome if present)
+// Usage: node scripts/render.mjs [outputDir] [--preview]   Needs: npm i playwright  (uses local Chrome if present)
+// --preview: quick design check (150 dpi previews + digital card screenshots, no print files) to show before the final render.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-const root = path.resolve(process.argv[2] || 'output');
+const args = process.argv.slice(2);
+const PREVIEW = args.includes('--preview');
+const root = path.resolve(args.find((a) => !a.startsWith('--')) || 'output');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const people = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8')).people;
 const exe = ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -29,9 +32,11 @@ for (const slug of people) {
   const m = JSON.parse(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8'));
   const [W, H] = m.trim_mm, b = m.bleed_mm;
   const mm2px = (mm) => (mm * 96) / 25.4;
-  const scale = m.dpi / 96;
+  const dpi = PREVIEW ? 150 : m.dpi;
+  const scale = dpi / 96;
+  const double = m.sides !== 'single';
   // 2 device px inside the card's fractional edge so no page background or anti-aliased edge row is captured
-  const devW = Math.floor(((W + 2 * b) * m.dpi) / 25.4) - 2, devH = Math.floor(((H + 2 * b) * m.dpi) / 25.4) - 2;
+  const devW = Math.floor(((W + 2 * b) * dpi) / 25.4) - 2, devH = Math.floor(((H + 2 * b) * dpi) / 25.4) - 2;
   for (const d of ['png', 'pdf', 'preview']) fs.mkdirSync(path.join(out, d), { recursive: true });
 
   const ctx = await browser.newContext({ viewport: { width: Math.ceil(mm2px(W + 2 * b)), height: Math.ceil(mm2px(H + 2 * b)) }, deviceScaleFactor: scale });
@@ -51,7 +56,7 @@ for (const slug of people) {
       await page.screenshot({ path: path.join(out, 'png', `${t}-${side}.png`),
         clip: { x: box.x + bp, y: box.y + bp, width: box.width - 2 * bp, height: box.height - 2 * bp } });
       shots.push([`${t}-${side}`, bleedPng]);
-      if (side === 'front') {
+      if (side === 'front' && !PREVIEW) {
         await page.addStyleTag({ content: MASK_CSS });
         const maskPng = path.join(out, 'png', `${t}-front-spot-gloss-mask.png`);
         await page.screenshot({ path: maskPng, clip: full });
@@ -63,6 +68,7 @@ for (const slug of people) {
 
   // Print PDFs: one page at trim + bleed built from the 600 dpi render (gradients, shadows and blends print as previewed).
   const pagePxW = Math.ceil(mm2px(W + 2 * b)), pagePxH = Math.ceil(mm2px(H + 2 * b));
+  if (!PREVIEW) {
   const pctx0 = await browser.newContext();
   const pdfPage = await pctx0.newPage();
   for (const [name, png] of shots) {
@@ -73,6 +79,7 @@ for (const slug of people) {
   }
   await pctx0.close();
   execFileSync('python3', [path.join(here, 'fix_pdfs.py'), out], { stdio: 'inherit' });
+  }
 
   // Preview sheets: front + back per theme, and every save-contact QR card on one sheet
   const pctx = await browser.newContext({ viewport: { width: 1600, height: 560 }, deviceScaleFactor: 1.5 });
@@ -80,7 +87,7 @@ for (const slug of people) {
   const src = (n) => 'data:image/png;base64,' + fs.readFileSync(path.join(out, 'png', `${n}.png`)).toString('base64');
   for (const t of m.themes) {
     await pp.setContent(`<body style="margin:0;height:560px;display:flex;gap:56px;align-items:center;justify-content:center;${DESK}">
-      ${['front', 'back'].map((s) => `<figure style="margin:0;text-align:center"><img src="${src(`${t}-${s}`)}" style="width:690px;border-radius:14px;
+      ${(double ? ['front', 'back'] : ['front']).map((s) => `<figure style="margin:0;text-align:center"><img src="${src(`${t}-${s}`)}" style="width:690px;border-radius:14px;
         box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)"><figcaption style="${cap}">${t.toUpperCase()} · ${s.toUpperCase()}</figcaption></figure>`).join('')}</body>`);
     await pp.screenshot({ path: path.join(out, 'preview', `${t}.png`) });
   }
@@ -98,12 +105,20 @@ for (const slug of people) {
   await dp.goto(durl);
   await dp.evaluate(() => document.fonts.ready);
   await dp.screenshot({ path: path.join(out, 'preview', 'digital-full.png'), fullPage: true });
-  await dp.tap('#stage');
-  await dp.waitForTimeout(1000);
-  await dp.locator('#stage').screenshot({ path: path.join(out, 'preview', 'digital-back.png') });
-  await dp.goto(durl + '#wall'); await dp.reload(); await dp.evaluate(() => document.fonts.ready); await dp.waitForTimeout(300);
-  await dp.screenshot({ path: path.join(out, 'preview', 'phone-wallpaper.png') });
+  if (double) {
+    await dp.tap('#stage');
+    await dp.waitForTimeout(1000);
+    await dp.locator('#stage').screenshot({ path: path.join(out, 'preview', 'digital-back.png') });
+  }
   await dctx.close();
+  // Phone wallpapers (lock-screen card people can scan): iPhone 1170 x 2532 and Android 1080 x 2400
+  for (const [file, vp, dsf] of [['wallpaper-iphone.png', { width: 390, height: 844 }, 3], ['wallpaper-android.png', { width: 411, height: 914 }, 2.628]]) {
+    const wctx = await browser.newContext({ viewport: vp, deviceScaleFactor: dsf, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    const wp = await wctx.newPage();
+    await wp.goto(durl + '#wall'); await wp.evaluate(() => document.fonts.ready); await wp.waitForTimeout(300);
+    await wp.screenshot({ path: path.join(out, 'preview', file) });
+    await wctx.close();
+  }
   console.log('rendered', slug);
 }
 await browser.close();

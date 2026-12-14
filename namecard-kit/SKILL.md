@@ -1,66 +1,117 @@
 ---
 name: namecard-kit
-description: Make branded name cards for a whole team from a few details per person (name, title, email, phone, website, optional socials and photo) - print-ready front/back PDFs with bleed, a scan-to-save contact QR card, a phone-first digital card with vCard, a phone wallpaper and a ready-to-upload website folder. Use for business cards, name cards, digital cards, vCards or e-cards for any business.
+description: Create name cards for a business owner's team in their own brand - printable cards (one- or two-sided, several themes from their brand kit), a phone-sized digital card people can scan to save the contact on iPhone and Android, and a live digital card with WhatsApp, call, email, website, save-contact and social buttons hosted where they choose. Use for business cards, name cards, digital cards, vCards or e-cards.
 license: MIT
 ---
 
 # namecard-kit
 
-One JSON file in, a complete card kit per person out. Works for any business: colours, logo and links come from the config.
+Builds three deliverables per person, in the user's brand:
 
-Per person, in `output/<person-slug>/`:
+1. **Printable name cards**: one-sided or front + back, in three themes generated from the brand kit (`midnight`, `gradient`, `paper`), as print-ready PDFs (trim + 2 mm bleed, 600 dpi), PNGs and an optional spot-gloss mask.
+2. **Digital name card to carry around**: phone wallpapers (iPhone 1170 x 2532, Android 1080 x 2400) and a printable save-contact QR card. The QR holds a vCard 3.0, which the plain camera on iPhone and Android offers to add to Contacts.
+3. **Live digital card**: a phone-first web page with WhatsApp (chat opens with a pre-filled, unsent message), Call, Email and Website buttons, a Save contact button (.vcf), a scan-to-save QR, the chosen social links and the printed card that flips on tap. Hosted where the user chooses.
 
-- **Print** (`pdf/`, `png/`): front + back for each theme as one-page PDFs at trim + bleed, built from a 600 dpi render so gradients and shadows print as previewed. Plus a spot-gloss / spot-UV mask for the front (black = gloss).
-- **Save-contact QR card** (`pdf/<theme>-contact-qr.pdf`): a printable card built around one big QR that adds the contact (name, title, organisation, phone, email, website) with the plain camera on iPhone and Android.
-- **Digital card** (`digital/index.html` + `.vcf`): phone-first page with Call / WhatsApp / Email / Website on one row, Save contact, a big scan-to-save QR, links, and the printed card that flips on tap.
-- **Previews** (`preview/`): front/back sheets per theme, the QR card sheet, the full digital card, the flipped card and `phone-wallpaper.png` (1170 x 2532, for a lock screen people can show to be scanned).
+## Conversation flow
 
-And for the whole team, `output/site/card/<slug>/` (one folder per person with `index.html` + `.vcf`), plus `_headers` (Netlify / Cloudflare Pages) and `.htaccess` (Apache, cPanel, most WordPress hosts) that keep the cards out of search engines and make `.vcf` files download properly.
+Ask in this order. Group questions into short messages (use AskUserQuestion or a numbered list where available), ask only for what you don't already have, and repeat the answers back in one line before moving on. Never invent contact details.
 
-## Workflow
+1. **Sides.** "Is this a two-sided card (front and back) or a one-sided card?" -> `print.sides`: `double` | `single`.
+2. **The people.** For each employee: full name as it should be printed, job title, email, phone number with country code. Ask if the number takes WhatsApp (if not, the WhatsApp button is hidden). Optional: a photo (see "Photos" below) and a nickname/alias.
+3. **Front of the card.** Check what else goes on the front: the website (default yes), extra lines such as an address or licence number (`front.extra`), and whether any QR codes should be printed on the front (`front.qr`, up to 2), e.g. "save my contact", the live digital card, the website, a menu or booking link. On one-sided cards suggest a save-contact QR on the front (it is added by default unless they say no).
+4. **Back of the card** (two-sided only). Ask what they want there. Options to offer: a line about the business (`back.heading`), up to 4 QR codes (website, socials, booking, shop, map, save-contact), a few text lines such as services, opening hours or an address (`back.lines`), or a logo-led back with no QR codes (`back.qr: []`).
+5. **Brand kit.** Logo files (a version for dark and for light backgrounds if they have them, any shape), an optional square icon/mark, brand colours (at least primary + secondary as hex; if they only have a logo, read the colours from it and confirm), fonts if they have brand font files, card size/country (default Singapore 90 x 54 mm; `us`, `eu`, `jp`, `au` or custom), and a one-line tagline.
+6. **Style references (optional).** Ask whether they want to share style references: attached images or PDFs, existing cards, brand guidelines, or links to documents or websites. Study them and emulate the style as closely as the template allows, then say which settings you chose and why:
+   - colours -> `brand.colors` (primary, secondary, dark, light); typography -> `brand.fonts` (if they supply files) and theme choice
+   - calm, minimal or corporate -> `design.window_style: "clean"`, `design.grid: false`, `paper` theme first
+   - techy, bold or nightlife -> `window_style: "hud"`, `midnight` first; colourful or playful -> `gradient` first
+   - order of `design.themes` = order of preference; drop themes that clash with the references
+   If a reference needs something the template can't do (e.g. a vertical card or a foil pattern), say so plainly and offer the closest option.
+7. **Socials for the live card.** Ask which to include: LinkedIn (personal or company), Instagram, YouTube, TikTok, Facebook, X, booking link, online shop, Google Maps. Include only the ones they pick (`links`, or per-person `links`).
+8. **Hosting the live card.** Ask where it should live:
+   - their company domain (e.g. `https://theirdomain.com/card/<name>/`): upload `output/site/card/` to the site root (cPanel/WordPress/Apache use the included `.htaccess`)
+   - Netlify: drag `output/site/` onto Netlify Drop, or `npx netlify-cli deploy --dir output/site --prod` if they have an account
+   - GitHub Pages or Cloudflare Pages: publish `output/site/`
+   Set `digital.base_url` to the folder URL that will hold the cards (e.g. `https://theirdomain.com/card`) so QR codes can point at the live card (`"url": "card"`). Only publish or upload yourself if you have the access and they confirm; otherwise give them the folder and the steps.
+9. **Where to save the files.** Google Drive, their computer's Downloads folder, or both? Note the Drive folder name if they have one.
+10. **Design sign-off.** Build and render in preview mode (below), show the previews (each theme's front/back, the digital card and the wallpaper) and ask: "Are you happy with this design?" Apply changes and show again until they say yes. Only then render the final assets and deliver.
 
-1. **Collect details.** Ask only for what is missing. Per person: name, title, email, phone; optional website (defaults to the brand's), alias, WhatsApp (on by default, `false` to hide, or a different number), personal links, and a photo. For the business: name, website, brand colours (primary + secondary are enough; ask for a hex code or pick from their logo), logo files, an optional square mark/icon, team links (Instagram, booking page, shop, map...) and a one-line back-of-card heading. Up to 4 QR codes print on the back (the website first, then links).
-2. **Photos are optional.** The design adapts on its own:
-   - transparent PNG cut-out -> the person **pops out** of the coloured window (best look). Make one with `python3 scripts/cutout.py photo.jpg photo.png` (needs `rembg`) or any background remover.
-   - ordinary photo (JPG/PNG with a background) -> the photo **fills the window**.
-   - no photo -> a large **monogram** of their initials fills the window, so the card looks designed that way.
-   Force a style with `"photo_style": "popout" | "framed"` on a person or in `design`.
-3. **Write `card.config.json`** next to the logo and photos (start from `card.config.example.json`; a full working sample is in `examples/kettlebloom/`). File paths are relative to the config file.
-4. **Build:** `pip install segno pypdf pillow && python3 scripts/build.py --config card.config.json --out output`
-   (add `--only <slug>` to rebuild one person).
-5. **Render:** `npm i playwright && node scripts/render.mjs output` (uses an installed Google Chrome when found; otherwise run `npx playwright install chromium` once).
-6. **Check** `output/*/preview/*.png` yourself before handing over. Decode every QR (`pip install zxing-cpp`; read `png/*-back.png` and `png/*-contact-qr.png`): the contact QR must decode to the compact vCard and each back QR to its URL. Fix any text that runs into the window (shorten the title, or use `alias`).
-7. **Deliver:** send `pdf/<theme>-front.pdf` + `pdf/<theme>-back.pdf` to the printer (add the spot-gloss mask if they print gloss on matte). Host `output/site/card/` on any static host (see the repo's docs/hosting.md) and share each person's link or put it on an NFC tag. Before hosting, `digital/index.html` still works on its own: open it from a phone or AirDrop it.
+## Photos
+
+Optional. The front adapts so it never looks like something is missing:
+
+- transparent PNG cut-out -> the person pops out of the coloured window. Make one with `python3 scripts/cutout.py photo.jpg photo.png` (needs `rembg`) or any background remover; check it on a dark background.
+- ordinary photo -> the photo fills the window.
+- no photo -> a large monogram of their initials fills the window.
+Force a style with `"photo_style": "popout" | "framed"`.
+
+## Build steps
+
+```bash
+pip install segno pypdf pillow zxing-cpp
+npm i playwright                    # uses installed Google Chrome; otherwise: npx playwright install chromium
+python3 scripts/build.py --config card.config.json --out output       # add --only <slug> for one person
+node scripts/render.mjs output --preview                               # quick previews for sign-off (no print files)
+node scripts/render.mjs output                                         # final: PDFs, 600 dpi PNGs, masks, wallpapers
+python3 scripts/package.py output [--copy-to ~/Downloads/namecards]    # zips for download
+```
+
+Write `card.config.json` next to the logo and photos (paths are relative to it). Start from `card.config.example.json`; a full working sample is `examples/kettlebloom/` (two-sided), and `examples/brand-swap/` has a one-sided card with front QR codes and a logo-led back.
+
+**Check before showing anything:** look at every `output/*/preview/*.png`; nothing may run into the window or past the safe area (shorten a title or use an alias if needed). Decode every QR with `zxingcpp.read_barcodes` on `png/*-front.png`, `png/*-back.png` and `png/*-contact-qr.png`: each must decode to its URL or to the compact vCard.
+
+## Delivering
+
+Per person in `output/<slug>/`:
+
+| Deliverable | Files |
+| --- | --- |
+| Printable cards | `pdf/<theme>-front.pdf` (+ `-back.pdf` when two-sided), `pdf/<theme>-front-spot-gloss-mask.pdf`, `png/` |
+| Digital card to carry | `preview/wallpaper-iphone.png`, `preview/wallpaper-android.png`, `pdf/<theme>-contact-qr.pdf` |
+| Live digital card | `digital/index.html` + `<slug>.vcf` (works offline), and the hosting copy in `output/site/card/<slug>/` |
+
+`output/downloads/` (from `package.py`) has one zip per person, `team-website.zip` and `team-all.zip`.
+
+- **Google Drive:** create or reuse the folder they named, one subfolder per person, and upload the PDFs, wallpapers, `.vcf` and `digital/index.html` (keep file types; don't convert). Per-person zips are often 15-25 MB because of the 600 dpi PNGs, so upload individual files when a connector has a per-file size limit.
+- **Downloads folder:** if you can reach their computer, copy `output/downloads/` there (`--copy-to`); otherwise attach the zips for them to download.
+- Tell them: send `<theme>-front.pdf` (+ `-back.pdf`) to the printer and ask for a CMYK proof (files are RGB); add the spot-gloss mask only for gloss-on-matte printing; set the wallpaper as a lock screen so people can scan it; put the live card link in their email signature or on an NFC tag.
 
 ## Config reference
 
 | Key | What it does |
 | --- | --- |
-| `brand.name` | Business name shown on the card (also the wordmark when there is no logo). |
-| `brand.contact_org` | Organisation saved into phone contacts (defaults to `brand.name`), e.g. the legal name. |
-| `brand.website` | Default website for everyone. |
-| `brand.logo_light` / `brand.logo_dark` / `brand.logo` | Logo for dark backgrounds / for light backgrounds / one logo for both. PNG, SVG, JPG or WEBP; any aspect ratio (it keeps its shape). Leave out to print the name as a wordmark. |
-| `brand.mark` | Optional square icon: shown on the back, as the window badge and as the saved-contact picture when a person has no photo. |
-| `brand.colors` | `primary`, `secondary` (gradient pair), `dark` (night background and QR ink), `light` (paper background). All themes are generated from these. |
-| `brand.back_heading` | One line printed above the back QR codes. |
-| `brand.fonts` | Optional own fonts: `{"heading": "fonts/X.ttf", "body": ..., "mono": ...}` (otherwise Space Grotesk, Inter and JetBrains Mono, all OFL). |
-| `links` | Team links for the back QRs and the digital card: `label`, `url`, optional `icon` (globe, instagram, linkedin, facebook, tiktok, x, youtube, github, whatsapp, calendar, map, shop, link; guessed from the URL when left out). |
-| `people[]` | `name`, `title`, `email`, `phone`, optional `website`, `alias`, `tagline`, `photo`, `photo_style`, `links` (replaces team links for that person), `whatsapp` (true/false/number), `whatsapp_text`, `given_name` + `family_name`, `slug`. |
-| `design.themes` | Any of `midnight` (dark with glows), `gradient` (brand gradient), `paper` (light, ink-friendly). |
-| `design.window_style` | `hud` (rings, ticks and scan line, techy) or `clean` (rings only, calmer). |
-| `design.window_label` | Small label in the window, `{n}` = position in the team (default `No. {n}`; `""` hides it). |
+| `brand.name`, `brand.website` | Business name (also the wordmark when there is no logo) and default website. |
+| `brand.contact_org` | Organisation saved into phone contacts (defaults to `brand.name`). |
+| `brand.logo_light` / `brand.logo_dark` / `brand.logo` | Logo for dark / light backgrounds, or one for both. Any aspect ratio. Leave out for a wordmark. |
+| `brand.mark` | Optional square icon: back heading, window badge, saved-contact picture when there's no photo. |
+| `brand.colors` | `primary`, `secondary` (gradient pair), `dark` (night background, QR ink), `light` (paper background). |
+| `brand.fonts` | Optional font files: `{"heading": ..., "body": ..., "mono": ...}`. Default Space Grotesk, Inter, JetBrains Mono (OFL). |
+| `links` | Team links for the back QRs and the live card: `label`, `url`, optional `icon` (globe, instagram, linkedin, facebook, tiktok, x, youtube, github, whatsapp, calendar, map, shop, link; guessed from the URL when left out). |
+| `people[]` | `name`, `title`, `email`, `phone`; optional `website`, `alias`, `tagline`, `photo`, `photo_style`, `links`, `whatsapp` (true / false / other number), `whatsapp_text`, `given_name` + `family_name`, `slug`, and per-person `front` / `back` overrides. |
+| `print.sides` | `double` (default) or `single`. |
+| `print.size` | `sg` 90x54 (default), `us` 3.5x2 in, `eu` 85x55, `jp` 91x55, `au` 90x55, or `trim_mm: [w, h]`; `bleed_mm` (2), `safe_mm` (4), `png_dpi` (600). |
+| `front.show_website` | Print the website on the front (default true). |
+| `front.extra` | Extra front lines: `[{"icon": "map", "text": "7 Garden Row"}]`. |
+| `front.qr` | Up to 2 QR codes on the front. Each `{"label", "url"}`; `url` may be a link or `contact` (vCard), `card` (live card, needs `digital.base_url`) or `website`. One-sided cards default to `[{"url": "contact"}]`. |
+| `back.heading`, `back.lines` | Heading line and extra text lines (services, hours, address). |
+| `back.qr` | Up to 4 QR codes (same forms as `front.qr`). Default: website + `links`. `[]` = logo-led back. |
+| `back.show_website` | Website footer on the back (default true). |
+| `design.themes` | Order of preference of `midnight`, `gradient`, `paper`. |
+| `design.window_style` | `hud` (rings, ticks, scan line) or `clean` (rings only). |
+| `design.grid` | Fine background grid on/off (default on). |
+| `design.window_label` | Small window label, `{n}` = team position (default `No. {n}`; `""` hides it). |
 | `design.org_in_role` | Add " · Business" after short titles (default true). |
-| `print.size` | `sg` 90x54 (default), `us` 3.5x2 in, `eu` 85x55, `jp` 91x55, `au` 90x55, or `trim_mm: [w, h]`. Also `bleed_mm` (2), `safe_mm` (4), `png_dpi` (600). |
-| `digital.theme` | Which theme the digital card uses (default: the first theme). |
-| `digital.whatsapp` / `digital.whatsapp_text` | WhatsApp button on/off and the pre-filled (unsent) opening message. |
-| `digital.contact_photo` | Picture saved with the contact: `auto` (person photo, else brand mark), `brand`, `none` or a file. |
+| `digital.theme` | Theme of the live card (default: first theme). |
+| `digital.base_url` | Where the live cards will be hosted, e.g. `https://theirdomain.com/card`. |
+| `digital.whatsapp`, `digital.whatsapp_text` | WhatsApp button on/off and its pre-filled, unsent message. |
+| `digital.contact_photo` | Picture in the saved contact: `auto` (photo, else brand mark), `brand`, `none` or a file. |
 
 ## Rules
 
-- Keep every text element inside the safe area; backgrounds run to the bleed edge. Long names wrap or shrink, long emails shrink to fit; titles over ~30 characters with the business name drop the " · Business" suffix automatically.
-- Glossy print: body text stays at 6 pt or more, hairlines at least 0.25 pt; avoid low-contrast text (gloss glare washes it out).
-- Output is RGB. Tell the user to ask the printer for a CMYK proof: saturated blues, purples and greens shift in CMYK.
-- QR codes: the save-contact QR is a plain vCard 3.0 (CRLF, no photo or socials, error level M, 4-module quiet zone, dark ink on white whatever the theme) so it stays low-density and scans fast. Back QR tiles stay at least 15 mm wide.
-- The `.vcf` from Save contact carries the photo and all links; a QR cannot carry a photo.
-- Never invent contact details. If something is missing, ask or leave it out.
+- Text stays inside the safe area; backgrounds run to the bleed edge. Long names wrap or shrink, long emails shrink, and long titles drop the " · Business" suffix.
+- Glossy print: body text 6 pt or more, hairlines at least 0.25 pt, no faint low-contrast text.
+- Output is RGB: always tell the user to ask the printer for a CMYK proof.
+- Save-contact QR: plain vCard 3.0 (CRLF, no photo or socials, error level M, 4-module quiet zone, dark on white whatever the theme). Back QR tiles stay at least 15 mm wide. The `.vcf` from the Save contact button carries the photo and links; a QR can't.
+- The live cards carry `noindex`; don't submit them to search engines.
+- Employee photos and phone numbers are personal data: save them only where the user said to.
 - To add a theme, add an entry in `make_themes()` in `scripts/build.py`; every colour the templates use is a key there.

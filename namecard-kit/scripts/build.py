@@ -74,7 +74,7 @@ def make_themes(c):
             "ink": L, "ink_soft": mix(L, D, .22), "ink_back": g_ink,
             "accent": f"linear-gradient(90deg,{pl},{sl})", "rule": f"linear-gradient(90deg,{P},{S})",
             "grid": rgba(L, .045), "logo": "light", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 6mm {rgba(S,.5)}", "win": (P, S), "page_bg": D,
+            "glow": f"0 0 6mm {rgba(S,.5)}", "win": (P, S), "page_bg": D, "back_logo": "light" if g_ink == "#FFFFFF" else "dark",
         },
         "gradient": {
             "label": "Brand Gradient",
@@ -84,7 +84,7 @@ def make_themes(c):
             "accent": f"linear-gradient(90deg,{g_ink},{mix(S, g_ink, .75)})",
             "rule": f"linear-gradient(90deg,{rgba(g_ink,.9)},{rgba(g_ink,.2)})",
             "grid": rgba(g_ink, .06), "logo": "light" if g_ink == "#FFFFFF" else "dark", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 5mm {rgba(D,.35)}", "win": (mix(D, P, .25), mix(D, S, .45)), "page_bg": D,
+            "glow": f"0 0 5mm {rgba(D,.35)}", "win": (mix(D, P, .25), mix(D, S, .45)), "page_bg": D, "back_logo": "light",
         },
         "paper": {
             "label": "Paper",
@@ -93,7 +93,7 @@ def make_themes(c):
             "ink": mix(D, P, .08), "ink_soft": mix(D, L, .38), "ink_back": mix(D, P, .08),
             "accent": f"linear-gradient(90deg,{P},{S})", "rule": f"linear-gradient(90deg,{P},{S})",
             "grid": rgba(P, .06), "logo": "dark", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 0 .25mm {rgba(P,.28)}", "win": (P, S), "page_bg": L,
+            "glow": f"0 0 0 .25mm {rgba(P,.28)}", "win": (P, S), "page_bg": L, "back_logo": "dark",
         },
     }
 
@@ -322,6 +322,19 @@ CARD_CSS = """
 .cq .qt{background:#fff;border-radius:2mm;padding:.3mm;box-shadow:var(--glow)}
 .cq .qt svg{width:32mm;height:32mm;display:block}
 .cq .cap{font-family:'M';font-weight:700;font-size:4.8pt;letter-spacing:.1em;color:var(--ink_soft);text-transform:uppercase}
+/* QR codes on the front (one-sided cards, or by request) */
+.fqr{position:absolute;right:calc(var(--bleed) + var(--safe) - 1mm);bottom:calc(var(--bleed) + var(--safe) - 1.5mm);display:flex;gap:2mm}
+.fqr .q{gap:.8mm}
+.fqr .tile{padding:.9mm;border-radius:1.6mm;box-shadow:0 .6mm 2mm rgba(0,0,0,.35)}
+.fqr .tile svg{width:var(--fqr);height:var(--fqr)}
+.fqr .ql{font-size:5.4pt;color:#fff;text-shadow:0 0 1.2mm rgba(0,0,0,.6)}
+.fqr .ql svg{width:2mm;height:2mm}
+/* back: optional text lines and logo-only layout */
+.blines{display:flex;flex-direction:column;align-items:center;gap:.7mm;font-family:'B';font-size:6.6pt;line-height:1.3;text-align:center;opacity:.92;max-width:76mm}
+.bbig{display:flex;flex-direction:column;align-items:center;gap:2.6mm;margin:auto 0}
+.bbig .blogo{height:11mm;width:auto;max-width:60mm;object-fit:contain}
+.bbig .bwm{font-family:'H';font-weight:700;font-size:16pt;letter-spacing:-.02em}
+.nogrid .grid{display:none}
 """
 
 
@@ -331,6 +344,7 @@ def fit_pt(text, base, max_chars, floor):
 
 
 def theme_vars(t, W, H, bleed, safe, n_qr, p):
+    n_qr = max(1, n_qr)
     usable_w = W - 2 * safe - 1
     gap = 5 if n_qr <= 3 else 3
     qr = min(18.0, (usable_w - (n_qr - 1) * gap) / n_qr - 2.4)
@@ -338,14 +352,14 @@ def theme_vars(t, W, H, bleed, safe, n_qr, p):
     v = {"--W": f"{W + 2*bleed}mm", "--H": f"{H + 2*bleed}mm", "--bleed": f"{bleed}mm", "--safe": f"{safe}mm",
          "--qr": f"{qr:.2f}mm", "--qgap": f"{gap}mm", "--win_h": f"{H - 8}mm", "--pop_h": f"{H - 8}mm",
          "--name_pt": f"{fit_pt(p['name'], 20, 14, 13)}pt",
-         "--ct_pt": f"{fit_pt('x' * longest, 6.4, 31, 5.2)}pt", "--logo_h": "4.6mm",
+         "--ct_pt": f"{fit_pt('x' * longest, 6.4, 31, 5.2)}pt", "--fqr": "17mm" if len(p.get("_front_qr", [])) == 1 else "15mm", "--logo_h": "4.6mm",
          "--pop_glow": rgba(t["win"][1] if t["win"][1].startswith("#") else "#000000", .35)}
     for k in ("ink", "ink_soft", "ink_back", "accent", "rule", "grid", "tile_bg", "glow"):
         v[f"--{k}"] = t[k]
     return ";".join(f"{k}:{val}" for k, val in v.items())
 
 
-def window_svg(t, uid, H, mode, label, mark_html, photo_uri=None, mono="", hud=True):
+def window_svg(t, uid, H, mode, label, mark_html, photo_uri=None, mono="", hud=True, lift=False):
     """The coloured window on the right of the front. Card geometry: 42 mm wide, (H - 8) mm tall plus bleed,
     SVG units are 0.1 mm. Holds the pop-out cutout (popout), the photo itself (framed) or a monogram (monogram)."""
     wh = int((H - 8 + 2) * 10)  # window height incl. 2 mm bleed, in 0.1 mm
@@ -366,8 +380,9 @@ def window_svg(t, uid, H, mode, label, mark_html, photo_uri=None, mono="", hud=T
                 f'<rect width="420" height="{wh}" fill="url(#ph{uid})"/>')
         rings = extra = ""
     elif mode == "monogram":
-        fs = 150 if len(mono) <= 2 else 118
-        body = (f'<text x="{cx}" y="{cy}" text-anchor="middle" dominant-baseline="central" font-family="H" font-weight="700" '
+        fs = (150 if len(mono) <= 2 else 118) if not lift else 104
+        my = cy if not lift else int(wh * .3)
+        body = (f'<text x="{cx}" y="{my}" text-anchor="middle" dominant-baseline="central" font-family="H" font-weight="700" '
                 f'font-size="{fs}" letter-spacing="-4" fill="#FFFFFF" fill-opacity=".96">{e(mono)}</text>')
     lbl = (f'<circle cx="34" cy="35" r="3.6" fill="#FFFFFF"/><text x="44" y="40" font-family="M" font-weight="700" font-size="17" '
            f'fill="{hud1}" letter-spacing="1">{e(label)}</text>') if label else ""
@@ -397,9 +412,9 @@ def mark_badge(mark_uri, brand_initials, rx=318, ry=58):
     return (f'<circle cx="{rx}" cy="{ry}" r="36" fill="rgba(0,0,0,.28)"/><circle cx="{rx}" cy="{ry}" r="36" fill="none" stroke="#fff" stroke-width="2"/>{inner}')
 
 
-def logo_html(ctx, t, cls="logo"):
-    uri = ctx["logo_light"] if t["logo"] == "light" else ctx["logo_dark"]
-    return f'<img class="{cls}" src="{uri}" alt="">' if uri else f'<span class="wordmark">{e(ctx["brand"]["name"])}</span>'
+def logo_html(ctx, t, cls="logo", key="logo", wm="wordmark"):
+    uri = ctx["logo_light"] if t[key] == "light" else ctx["logo_dark"]
+    return f'<img class="{cls}" src="{uri}" alt="">' if uri else f'<span class="{wm}">{e(ctx["brand"]["name"])}</span>'
 
 
 def front_html(ctx, p, t, uid, H):
@@ -408,7 +423,8 @@ def front_html(ctx, p, t, uid, H):
     label = d.get("window_label", "No. {n}").replace("{n}", f"{p['_n']:02d}").upper() if d.get("window_label", "No. {n}") else ""
     badge = "" if mode == "popout" else mark_badge(ctx["mark"], ctx["brand_initials"])  # never cover the person
     win = window_svg(t, uid, H, mode, label, badge,
-                     p.get("_photo_uri") if mode == "framed" else None, initials(p["name"]), hud=d.get("window_style", "hud") == "hud")
+                     p.get("_photo_uri") if mode == "framed" else None, initials(p["name"]), hud=d.get("window_style", "hud") == "hud",
+                     lift=bool(p["_front_qr"]))
     art = win
     if mode == "popout":
         art += f'<div class="popwrap"><img class="popout" src="{p["_photo_uri"]}" alt=""></div>'
@@ -417,6 +433,16 @@ def front_html(ctx, p, t, uid, H):
     title = p["title"]
     role = e(title) if len(title) + len(ctx['brand']['name']) > 30 or not d.get("org_in_role", True) else f"{e(title)} · {e(ctx['brand']['name'])}"
     tagline = f'<div class="tagline">{e(p["tagline"])}</div>' if p.get("tagline") else ""
+    rows = [("mail", p["email"]), ("phone", p["phone"])]
+    if p["_front"].get("show_website", True) and p.get("website"):
+        rows.append(("globe", pretty_url(p["website"])))
+    rows += [(x.get("icon", "link"), x["text"]) for x in p["_front"].get("extra", [])]
+    contacts = "".join(f'<div>{ICONS.get(k, ICONS["link"])}{e(v)}</div>' for k, v in rows)
+    fqr = ""
+    if p["_front_qr"]:
+        fqr = '<div class="fqr">' + "".join(
+            f'<div class="q"><div class="tile">{qr_svg(s["data"], ctx["colors"]["dark"])}</div>'
+            f'<div class="ql">{ICONS.get(s["icon"], ICONS["link"])}{e(s["label"])}</div></div>' for s in p["_front_qr"]) + "</div>"
     return f"""
   <div class="bg" style="background:{t['front_bg']}"></div><div class="grid"></div>{art}
   <div class="safe">
@@ -427,27 +453,35 @@ def front_html(ctx, p, t, uid, H):
       <div class="role">{role}</div>{tagline}
     </div>
     <div class="rule"></div>
-    <div class="contacts">
-      <div>{ICONS['mail']}{e(p['email'])}</div>
-      <div>{ICONS['phone']}{e(p['phone'])}</div>
-      <div>{ICONS['globe']}{e(pretty_url(p['website']))}</div>
-    </div>
-  </div>"""
+    <div class="contacts">{contacts}</div>
+  </div>{fqr}"""
 
 
 def back_html(ctx, p, t):
+    b = p["_back"]
     tiles = "".join(
-        f'<div class="q"><div class="tile">{qr_svg(s["url"], t["qr_dark"])}</div>'
+        f'<div class="q"><div class="tile">{qr_svg(s["data"], t["qr_dark"])}</div>'
         f'<div class="ql">{ICONS.get(s["icon"], ICONS["link"])}{e(s["label"])}</div></div>'
         for s in p["_qr_links"])
     mark = f'<img src="{ctx["mark"]}" alt="">' if ctx["mark"] else ""
-    heading = ctx["brand"].get("back_heading") or ctx["brand"].get("tagline") or ctx["brand"]["name"]
+    heading = b.get("heading", ctx["brand"].get("back_heading") or ctx["brand"].get("tagline") or "")
+    lines = "".join(f"<div>{e(x)}</div>" for x in b.get("lines", []))
+    lines_html = f'<div class="blines">{lines}</div>' if lines else ""
+    foot = f'<div class="foot">{e(pretty_url(p["website"]))}</div>' if b.get("show_website", True) and p.get("website") else "<div></div>"
+    if not tiles:  # logo-led back: big logo, heading and text lines, centred
+        return f"""
+  <div class="bg" style="background:{t['back_bg']}"></div><div class="grid"></div>
+  <div class="safe"><div></div>
+    <div class="bbig">{logo_html(ctx, t, "blogo", "back_logo", "bwm")}{f'<div class="bh">{e(heading)}</div>' if heading else ''}{lines_html}</div>
+    {foot}
+  </div>"""
     return f"""
   <div class="bg" style="background:{t['back_bg']}"></div><div class="grid"></div>
   <div class="safe">
-    <div class="bh">{mark}{e(heading)}</div>
+    {f'<div class="bh">{mark}{e(heading)}</div>' if heading else '<div></div>'}
+    {lines_html}
     <div class="qrs">{tiles}</div>
-    <div class="foot">{e(pretty_url(p['website']))}</div>
+    {foot}
   </div>"""
 
 
@@ -474,9 +508,13 @@ def contact_qr_html(ctx, p, t):
 
 
 def card_page(inner, cls, style, fonts):
+    cls += " nogrid" if not GRID[0] else ""
     return (f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{fonts}\n{CARD_CSS}\n"
             f"html,body{{background:transparent}}</style></head><body>"
             f"<div class='card {cls}' style=\"{style}\">{inner}</div></body></html>")
+
+
+GRID = [True]
 
 
 # ---------- digital card (phone-first, one theme) ----------
@@ -609,7 +647,8 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
     beam = '<div class="beam"></div>' if hud and mode != "framed" else ""
     icon = ctx["mark"] or ctx["logo_light"] or ""
     cw, ch = W + 2 * bleed, H + 2 * bleed
-    flip = f'<div class="flip" style="width:{cw}mm;height:{ch}mm"><div class="face f">{front}</div><div class="face b">{back}</div></div>'
+    flip = (f'<div class="flip" style="width:{cw}mm;height:{ch}mm"><div class="face f">{front}</div>'
+            + (f'<div class="face b">{back}</div>' if back else '') + '</div>')
     pl, sl = mix(c["primary"], "#FFFFFF", .45), mix(c["secondary"], "#FFFFFF", .45)
     on_grad = "#FFFFFF" if min(contrast("#FFFFFF", c["primary"]), contrast("#FFFFFF", c["secondary"])) >= 2.6 else c["dark"]
     h1 = 44 if len(p["name"]) <= 14 else max(30, int(44 * 14 / len(p["name"])))
@@ -622,7 +661,7 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
 <title>{e(p['name'])} · {e(org)}</title>
 <meta name="description" content="{e(p['title'])}, {e(org)}. Tap to save contact.">
 <meta property="og:title" content="{e(p['name'])} · {e(org)}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex">{f'<link rel="canonical" href="{e(p["_card_url"])}"><meta property="og:url" content="{e(p["_card_url"])}">' if p.get("_card_url") else ''}
 <meta name="theme-color" content="{c['dark']}">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 {f'<link rel="icon" href="{icon}"><link rel="apple-touch-icon" href="{icon}">' if icon else ''}
@@ -644,7 +683,7 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
 {links_block}
 <div class="h2">Name card</div>
 <div class="stage" id="stage"><div class="scaler" id="scaler">{flip}</div></div>
-<div class="hint">TAP THE CARD TO FLIP ↻</div>
+{'<div class="hint">TAP THE CARD TO FLIP ↻</div>' if back else ''}
 <footer>{e(org)} · {e(pretty_url(p['website']))}</footer>
 </main>
 <script>
@@ -652,16 +691,19 @@ if(location.hash==='#wall')document.body.classList.add('wall');
 const stage=document.getElementById('stage'),scaler=document.getElementById('scaler');
 function fit(){{const w={cw}*96/25.4,s=stage.clientWidth/w;scaler.style.transform='scale('+s+')';stage.style.height=({ch}*96/25.4*s)+'px'}}
 addEventListener('resize',fit);fit();
-stage.addEventListener('click',()=>document.querySelector('.flip').classList.toggle('turned'));
+if(document.querySelector('.face.b'))stage.addEventListener('click',()=>document.querySelector('.flip').classList.toggle('turned'));
 </script></body></html>"""
 
 
 # ---------- static-site package (upload to any web host) ----------
-HEADERS = """/*.vcf
+HEADERS = """/*
+  X-Robots-Tag: noindex
+/card/*.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment
-/*
-  X-Robots-Tag: noindex
+/*.vcf
+  Content-Type: text/vcard; charset=utf-8
+  Content-Disposition: attachment
 """
 HTACCESS = """# Digital name cards: keep out of search engines, serve vCards as downloads
 <IfModule mod_headers.c>
@@ -703,6 +745,7 @@ def main():
     logo_d = asset(brand.get("logo_dark") or brand.get("logo"))
     mark = asset(brand.get("mark"))
     design = {"themes": ["midnight", "gradient", "paper"], **cfg.get("design", {})}
+    GRID[0] = design.get("grid", True)
     digital = cfg.get("digital", {})
     themes = make_themes(colors)
     ctx = {"brand": brand, "colors": colors, "design": design, "digital": digital, "themes": themes,
@@ -746,12 +789,44 @@ def main():
         p["_links"] = links
         qr_links = [{"label": "Website", "icon": "globe", "url": p["website"]}] + \
                    [s for s in links if s["url"].rstrip("/") != p["website"].rstrip("/")]
-        p["_qr_links"] = qr_links[:4]
+        sides = pr.get("sides", "double")
+        front_cfg = {**cfg.get("front", {}), **p.get("front", {})}
+        back_cfg = {**cfg.get("back", {}), **p.get("back", {})}
+        p["_front"], p["_back"] = front_cfg, back_cfg
+        card_url = (digital.get("base_url", "").rstrip("/") + f"/{slug}/") if digital.get("base_url") else ""
+
+        def qr_items(items):
+            res = []
+            for s in items:
+                s = dict(s)
+                u = s.get("url", "")
+                if u == "contact":
+                    s.setdefault("label", "Save contact"); s.setdefault("icon", "phone"); s["data"] = vcard_min(p)
+                elif u == "card":
+                    if not card_url:
+                        print(f"  ! {slug}: a QR asks for the live card but digital.base_url is not set; skipped")
+                        continue
+                    s.setdefault("label", "Digital card"); s.setdefault("icon", "link"); s["data"] = card_url
+                elif u == "website":
+                    s.setdefault("label", "Website"); s.setdefault("icon", "globe"); s["data"] = p["website"]
+                else:
+                    s.setdefault("icon", guess_icon(u, s.get("label", ""))); s.setdefault("label", s["icon"].title()); s["data"] = u
+                res.append(s)
+            return res
+        # back QRs: explicit list, else website + links (max 4)
+        if "qr" in back_cfg:
+            p["_qr_links"] = qr_items(back_cfg["qr"])[:4]
+        else:
+            p["_qr_links"] = [dict(s, data=s["url"]) for s in qr_links[:4]]
+        # front QRs: explicit list; one-sided cards default to a save-contact QR (max 2)
+        fq = front_cfg.get("qr", [{"url": "contact"}] if sides == "single" else [])
+        p["_front_qr"] = qr_items(fq)[:2]
+        p["_card_url"] = card_url
 
         po = out / slug
         for sub in ("print", "digital"):
             (po / sub).mkdir(parents=True, exist_ok=True)
-        manifest = {"name": p["name"], "slug": slug, "trim_mm": [W, H], "bleed_mm": bleed,
+        manifest = {"name": p["name"], "slug": slug, "trim_mm": [W, H], "bleed_mm": bleed, "sides": sides, "card_url": card_url,
                     "dpi": pr.get("png_dpi", 600), "themes": [], "mode": mode}
         front_d = back_d = None
         for name in design["themes"]:
@@ -760,11 +835,14 @@ def main():
             f_in = front_html(ctx, p, t, f"{name}{n}", H)
             b_in, q_in = back_html(ctx, p, t), contact_qr_html(ctx, p, t)
             for side, inner, cls in (("front", f_in, "front"), ("back", b_in, "back"), ("contact-qr", q_in, "cq")):
+                if side == "back" and sides == "single":
+                    continue
                 (po / "print" / f"{name}-{side}.html").write_text(card_page(inner, cls, sty, fonts))
             manifest["themes"].append(name)
             if name == ctx["digital_theme"]:
-                front_d = f"<div class='card front' style=\"{sty}\">{f_in}</div>"
-                back_d = f"<div class='card back' style=\"{sty}\">{b_in}</div>"
+                ng = "" if GRID[0] else " nogrid"
+                front_d = f"<div class='card front{ng}' style=\"{sty}\">{f_in}</div>"
+                back_d = f"<div class='card back{ng}' style=\"{sty}\">{b_in}</div>" if sides == "double" else None
         if front_d is None:
             raise SystemExit(f"digital.theme '{ctx['digital_theme']}' is not in design.themes")
 
@@ -797,8 +875,12 @@ def main():
         built.append({"slug": slug, "name": p["name"], "title": p["title"]})
         print(f"built {slug} ({mode}) -> {po}")
 
-    (site / "_headers").write_text(HEADERS)
+    (site.parent / "_headers").write_text(HEADERS)
     (site / ".htaccess").write_text(HTACCESS)
+    (site.parent / "index.html").write_text(
+        '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+        f'<meta http-equiv="refresh" content="0;url={e(brand.get("website", "/"))}"><title>{e(brand["name"])}</title></head>'
+        f'<body><a href="{e(brand.get("website", "/"))}">{e(brand["name"])}</a></body></html>')
     (out / "manifest.json").write_text(json.dumps({"people": [b["slug"] for b in built]}, indent=2))
     print(f"built {len(built)} card kit(s) -> {out}")
 

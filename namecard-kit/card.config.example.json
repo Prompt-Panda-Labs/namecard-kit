@@ -6,13 +6,13 @@
     "logo_light": "brand/logo-light.png",
     "logo_dark": "brand/logo-dark.png",
     "mark": "brand/mark.png",
-    "colors": { "primary": "#2563EB", "secondary": "#7C3AED", "dark": "#0B1020", "light": "#F8FAFC" },
-    "back_heading": "One line about what you do"
+    "colors": {
+      "primary": "#2563EB",
+      "secondary": "#7C3AED",
+      "dark": "#0B1020",
+      "light": "#F8FAFC"
+    }
   },
-  "links": [
-    { "label": "Instagram", "url": "https://instagram.com/yourhandle" },
-    { "label": "Book a call", "icon": "calendar", "url": "https://cal.com/yourname" }
-  ],
   "people": [
     {
       "name": "Alex Example",
@@ -28,7 +28,53 @@
       "phone": "+1 202 555 0101"
     }
   ],
-  "design": { "themes": ["midnight", "gradient", "paper"], "window_style": "hud", "window_label": "No. {n}" },
-  "print": { "size": "sg", "bleed_mm": 2, "safe_mm": 4, "png_dpi": 600 },
-  "digital": { "theme": "midnight", "whatsapp": true, "whatsapp_text": "Hi! I'm enquiring about ", "contact_photo": "auto" }
+  "print": {
+    "sides": "double",
+    "size": "sg",
+    "bleed_mm": 2,
+    "safe_mm": 4,
+    "png_dpi": 600
+  },
+  "front": {
+    "show_website": true,
+    "extra": [],
+    "qr": []
+  },
+  "back": {
+    "heading": "One line about what you do",
+    "lines": [
+      "Services \u00b7 Opening hours \u00b7 Address"
+    ]
+  },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/your-company"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/yourhandle"
+    },
+    {
+      "label": "Book a call",
+      "icon": "calendar",
+      "url": "https://cal.com/yourname"
+    }
+  ],
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ],
+    "window_style": "hud",
+    "window_label": "No. {n}"
+  },
+  "digital": {
+    "theme": "midnight",
+    "whatsapp": true,
+    "whatsapp_text": "Hi! I'm enquiring about ",
+    "contact_photo": "auto",
+    "base_url": "https://yourbusiness.example/card"
+  }
 }

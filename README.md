@@ -6,13 +6,13 @@
 
 You run a café, a studio, a plumbing business or a one-person consultancy. You need name cards that look like a design agency made them, and a digital card people can save to their phone in one scan. You don't want to fight with design software or pay per card.
 
-`namecard-kit` is a free [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Tell Claude each person's **name, title, email, phone and website** (plus socials and a photo if you have them), give it your brand colours and logo, and it builds:
+`namecard-kit` is a free [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Claude interviews you like a designer would (one- or two-sided? what goes on the front and back? your brand kit, any style references?), shows you the design for sign-off, then delivers three things for every person on your team:
 
-- **Print-ready PDFs** (front + back, 2 mm bleed, 600 dpi) in three designs, ready for any print shop
-- **A scan-to-save QR card**: any iPhone or Android camera adds the contact, no app needed
-- **A digital card for your phone**: Call, WhatsApp, Email and Website buttons, Save contact, your links, and the card itself flipping on tap
-- **A phone wallpaper** so people can scan your contact straight off your lock screen
-- **A website folder** you can upload to your existing site, Netlify or GitHub Pages
+1. **Printable name cards** in your brand: print-ready PDFs (2 mm bleed, 600 dpi) in three themes built from your brand kit, one- or two-sided, with optional QR codes on the front.
+2. **A digital name card to carry around**: phone wallpapers sized for iPhone and Android, plus a scan-to-save QR card. Anyone's camera, on iPhone or Android, adds you to their contacts. No app needed.
+3. **A live digital card** hosted where you want (your company domain, Netlify, GitHub Pages...): WhatsApp, Call, Email and Website buttons, Save contact, a scan-to-save QR and the socials you choose (LinkedIn, Instagram, YouTube, TikTok...).
+
+Files are saved where you want them: Google Drive, your Downloads folder, or both.
 
 [**⬇ Download the skill (namecard-kit.zip)**](dist/namecard-kit.zip) · [See how it works](#how-it-works) · [Try it in 5 minutes](#try-it-in-5-minutes)
 
@@ -74,6 +74,29 @@ A phone-first page for each person. One row of buttons (Call · WhatsApp · Emai
 
 ---
 
+## How the conversation goes
+
+```mermaid
+flowchart TD
+  S[One-sided or two-sided?] --> P[Each person: name, title, email, phone, WhatsApp?, photo optional]
+  P --> F[Front extras: website, address, QR codes on the front?]
+  F --> B[Back: tagline, QR codes, services, hours, or just the logo]
+  B --> K[Brand kit: logo, colours, fonts, card size]
+  K --> R[Style references? images, PDFs, links to documents]
+  R --> SO[Socials for the live card: LinkedIn, Instagram, YouTube, TikTok...]
+  SO --> H[Hosting: company domain, Netlify, GitHub Pages]
+  H --> SV[Save to: Google Drive, Downloads, or both]
+  SV --> PV[Preview the design]
+  PV -->|changes| PV
+  PV -->|you're happy| D[Final files: print PDFs, wallpapers + QR card, live card, zips]
+```
+
+Claude only asks for what it doesn't already know, and nothing final is generated until you've approved the preview.
+
+### One-sided or two-sided, your call
+
+![One-sided card with front QR codes, a services back, a QR back](docs/images/card-options.png)
+
 ## How it works
 
 ![How namecard-kit works](docs/images/workflow.png)
@@ -95,7 +118,8 @@ flowchart LR
 2. **Claude writes one config file** for the whole team.
 3. **`build.py`** lays out every card as HTML, makes the vCards and QR codes, and the website folder.
 4. **`render.mjs`** uses Chrome to turn them into 600 dpi PNGs, print PDFs, previews and phone images.
-5. **Claude checks its work**: it looks at the previews and decodes every QR code before handing over.
+5. **Claude checks its work**: it looks at the previews and decodes every QR code, then shows you a preview to approve.
+6. **`package.py`** zips everything per person for Google Drive or your Downloads folder.
 
 ## Try it in 5 minutes
 
@@ -105,14 +129,14 @@ flowchart LR
 2. Add it as a skill: see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (Skills must be turned on, along with code execution).
 3. Start a chat and say something like:
 
-> Make name cards for my team at *Your Business*. Brand colours #0F766E and #F59E0B, logo attached.
-> Jane Tan, Founder, jane@yourbusiness.com, +65 9123 4567, photo attached.
-> Ali Rahman, Operations Lead, ali@yourbusiness.com, +65 9876 5432, no photo.
+> Make name cards for my team at *Your Business*. Brand kit attached.
+
+Claude takes it from there: it asks whether the card is one- or two-sided, collects each person's details, checks what you want on the front and back, looks at your brand kit and any style references, asks which socials to show, where to host the live card and where to save the files, and shows you a preview before making the final files.
 
 ### In Claude Code
 
 ```bash
-git clone https://github.com/<owner>/namecard-kit.git
+git clone https://github.com/Prompt-Panda-Labs/namecard-kit.git
 mkdir -p ~/.claude/skills && cp -r namecard-kit/namecard-kit ~/.claude/skills/
 ```
 
@@ -125,13 +149,22 @@ cd namecard-kit
 pip install segno pypdf pillow
 npm i playwright            # uses your installed Chrome; otherwise: npx playwright install chromium
 python3 scripts/build.py --config examples/kettlebloom/card.config.json --out output
-node scripts/render.mjs output
+node scripts/render.mjs output --preview     # quick look
+node scripts/render.mjs output               # final print files
+python3 scripts/package.py output            # zips in output/downloads/
 open output/maya-lindqvist/preview/midnight.png
 ```
 
 Copy `card.config.example.json`, fill in your details and run the same two commands.
 
 ## What you need to provide
+
+| The card | |
+| --- | --- |
+| One-sided or two-sided | Claude asks first |
+| Front extras (website, address, QR codes) | Optional |
+| Back content (tagline, QR codes, services, hours, logo only) | Two-sided cards |
+| Style references (images, PDFs, links) | Optional; Claude emulates them |
 
 | Per person | Required? |
 | --- | --- |
@@ -161,9 +194,10 @@ namecard-kit/                   <- the skill (this folder is what the zip contai
   scripts/render.mjs            PNG, PDF, previews, phone images (Chrome via Playwright)
   scripts/fix_pdfs.py           makes PDFs exactly trim + bleed (no white edges)
   scripts/cutout.py             optional: remove a photo's background
+  scripts/package.py            zips per person + website folder, optional copy to Downloads
   assets/fonts/                 Space Grotesk, Inter, JetBrains Mono (SIL OFL)
   examples/kettlebloom/         full sample: fictional coffee shop, 3 people
-  examples/brand-swap/          two more fictional brands (no logo)
+  examples/brand-swap/          two more fictional brands: one-sided card, logo-led back, no logo
 examples/sample-output/         what the sample produces (PDFs, previews, digital card)
 docs/                           printing and hosting guides, images, GIFs, videos
 tools/                          scripts that made the demo assets and media
@@ -177,6 +211,7 @@ dist/namecard-kit.zip           the downloadable skill
 - **Contacts save properly on iPhone and Android:** vCard 3.0, with the photo and links in the downloadable `.vcf`.
 - **Long names and titles fit:** text wraps or shrinks; the business name drops off long titles automatically.
 - **Any logo shape:** wide, tall or square logos keep their proportions.
+- **Fits every phone:** wallpapers at 1170 x 2532 (iPhone) and 1080 x 2400 (Android); the live card is built for phone screens first.
 - **Five card sizes:** Singapore/Asia 90x54, US 3.5x2 in, EU 85x55, Japan 91x55, Australia 90x55, or your own.
 - **Private by default:** hosted cards include `noindex` so they don't show up in Google. See [docs/hosting.md](docs/hosting.md).
 

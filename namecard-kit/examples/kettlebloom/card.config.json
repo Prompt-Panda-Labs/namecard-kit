@@ -5,13 +5,29 @@
     "logo_light": "assets/logo-light.png",
     "logo_dark": "assets/logo-dark.png",
     "mark": "assets/mark.png",
-    "colors": { "primary": "#B45309", "secondary": "#7C2D12", "dark": "#1C1310", "light": "#FBF6EF" },
-    "back_heading": "Small-batch coffee, roasted down the street"
+    "colors": {
+      "primary": "#B45309",
+      "secondary": "#7C2D12",
+      "dark": "#1C1310",
+      "light": "#FBF6EF"
+    }
   },
   "links": [
-    { "label": "Instagram", "icon": "instagram", "url": "https://kettlebloom.example/instagram" },
-    { "label": "Order online", "icon": "shop", "url": "https://kettlebloom.example/order" },
-    { "label": "Visit us", "icon": "map", "url": "https://kettlebloom.example/visit" }
+    {
+      "label": "Instagram",
+      "icon": "instagram",
+      "url": "https://kettlebloom.example/instagram"
+    },
+    {
+      "label": "Order online",
+      "icon": "shop",
+      "url": "https://kettlebloom.example/order"
+    },
+    {
+      "label": "Visit us",
+      "icon": "map",
+      "url": "https://kettlebloom.example/visit"
+    }
   ],
   "people": [
     {
@@ -34,12 +50,47 @@
       "email": "aiko@kettlebloom.example",
       "phone": "+1 202 555 0189",
       "links": [
-        { "label": "LinkedIn", "icon": "linkedin", "url": "https://kettlebloom.example/aiko-linkedin" },
-        { "label": "Book a tasting", "icon": "calendar", "url": "https://kettlebloom.example/book" }
+        {
+          "label": "LinkedIn",
+          "icon": "linkedin",
+          "url": "https://kettlebloom.example/aiko-linkedin"
+        },
+        {
+          "label": "Book a tasting",
+          "icon": "calendar",
+          "url": "https://kettlebloom.example/book"
+        }
       ]
     }
   ],
-  "design": { "themes": ["midnight", "gradient", "paper"], "window_style": "hud" },
-  "print": { "size": "sg", "bleed_mm": 2, "safe_mm": 4, "png_dpi": 600 },
-  "digital": { "theme": "midnight", "whatsapp": true, "whatsapp_text": "Hi! I'm enquiring about " }
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ],
+    "window_style": "hud"
+  },
+  "print": {
+    "size": "sg",
+    "bleed_mm": 2,
+    "safe_mm": 4,
+    "png_dpi": 600,
+    "sides": "double"
+  },
+  "digital": {
+    "theme": "midnight",
+    "whatsapp": true,
+    "whatsapp_text": "Hi! I'm enquiring about ",
+    "base_url": "https://kettlebloom.example/card"
+  },
+  "front": {
+    "show_website": true
+  },
+  "back": {
+    "heading": "Small-batch coffee, roasted down the street",
+    "lines": [
+      "Open daily 7am – 5pm · 18 Harbour Lane"
+    ]
+  }
 }

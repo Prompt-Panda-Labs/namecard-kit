@@ -51,7 +51,7 @@ await still(path.join(DOCS, 'images', 'hero.png'), 1600, 800, `
  <div style="position:absolute;left:690px;top:120px;transform:rotate(-7deg)">${card(png(KB, P[2], 'paper-front'), 480)}</div>
  <div style="position:absolute;left:740px;top:330px;transform:rotate(4deg)">${card(png(KB, P[1], 'gradient-front'), 480)}</div>
  <div style="position:absolute;left:640px;top:500px;transform:rotate(-2deg)">${card(png(KB, P[0], 'midnight-front'), 480)}</div>
- <div style="position:absolute;right:60px;top:70px">${phone(prev(KB, P[0], 'phone-wallpaper'), 300)}</div>`, 1.5);
+ <div style="position:absolute;right:60px;top:70px">${phone(prev(KB, P[0], 'wallpaper-iphone'), 300)}</div>`, 1.5);
 
 // 2) photo modes
 await still(path.join(DOCS, 'images', 'photo-modes.png'), 1800, 520, `<div style="display:flex;gap:40px;justify-content:center;align-items:center;height:100%">
@@ -72,9 +72,15 @@ await still(path.join(DOCS, 'images', 'backs.png'), 1800, 520, `<div style="disp
  <div>${card(png(KB, P[0], 'gradient-contact-qr'), 540)}${label('Scan-to-save contact card')}</div>
  <div>${card(png(KB, P[2], 'paper-back'), 540)}${label('Per-person links')}</div></div>`, 1.5);
 
+// 5b) one-sided vs two-sided, front QR codes, logo-led back
+await still(path.join(DOCS, 'images', 'card-options.png'), 1800, 520, `<div style="display:flex;gap:40px;justify-content:center;align-items:center;height:100%">
+ <div>${card(png(PP, 'jun-park', 'paper-front'), 540)}${label('One-sided, QR codes on the front')}</div>
+ <div>${card(png(TW, 'rosa-delgado', 'gradient-back'), 540)}${label('Back with services, no QR')}</div>
+ <div>${card(png(KB, P[1], 'paper-back'), 540)}${label('Back with QR codes + hours')}</div></div>`, 1.5);
+
 // 6) phones
 await still(path.join(DOCS, 'images', 'digital-cards.png'), 1800, 1000, `<div style="display:flex;gap:70px;justify-content:center;align-items:center;height:100%">
- ${phone(prev(KB, P[0], 'phone-wallpaper'), 380)}${phone(prev(KB, P[1], 'phone-wallpaper'), 380)}${phone(prev(TW, 'rosa-delgado', 'phone-wallpaper'), 380)}</div>`);
+ ${phone(prev(KB, P[0], 'wallpaper-iphone'), 380)}${phone(prev(KB, P[1], 'wallpaper-iphone'), 380)}${phone(prev(TW, 'rosa-delgado', 'wallpaper-iphone'), 380)}</div>`);
 
 // 7) workflow diagram
 const box = (x, y, w, h, title, sub, c) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="18" fill="#111a33" stroke="${c}" stroke-width="2"/>
@@ -194,7 +200,7 @@ await record('how-it-works', 1280, 720, `<html><head><style>${FONTS}body{margin:
  <img class="c" id="c1" src="${png(KB, P[0], 'midnight-front')}" style="left:610px;top:90px;width:360px;transform:translateY(30px) rotate(-4deg)">
  <img class="c" id="c2" src="${png(KB, P[1], 'gradient-front')}" style="left:630px;top:300px;width:360px;transform:translateY(30px) rotate(3deg)">
  <img class="c" id="c3" src="${png(KB, P[2], 'paper-front')}" style="left:600px;top:500px;width:360px;transform:translateY(30px) rotate(-2deg)">
- <div class="ph" id="ph"><img src="${prev(KB, P[0], 'phone-wallpaper')}"></div>
+ <div class="ph" id="ph"><img src="${prev(KB, P[0], 'wallpaper-iphone')}"></div>
  <div class="tag" id="t1" style="left:640px;top:58px">PRINT-READY PDF</div><div class="tag" id="t2" style="left:1040px;top:80px">DIGITAL CARD</div></body></html>`, async (p) => {
   await p.waitForTimeout(600);
   for (const [who, text] of chat) {
