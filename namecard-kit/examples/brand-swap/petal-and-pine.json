@@ -1,0 +1,18 @@
+{
+  "brand": {
+    "name": "Petal & Pine",
+    "contact_org": "Petal & Pine Florist",
+    "website": "https://petalandpine.example",
+    "colors": { "primary": "#BE185D", "secondary": "#15803D", "dark": "#1A0F14", "light": "#FDF6F8" },
+    "back_heading": "Flowers for every kind of day"
+  },
+  "links": [
+    { "label": "Instagram", "icon": "instagram", "url": "https://petalandpine.example/instagram" },
+    { "label": "Shop", "icon": "shop", "url": "https://petalandpine.example/shop" }
+  ],
+  "people": [
+    { "name": "Jun Park", "title": "Florist & Owner", "email": "jun@petalandpine.example", "phone": "+1 202 555 0123" }
+  ],
+  "design": { "themes": ["paper", "gradient", "midnight"], "window_style": "clean" },
+  "digital": { "theme": "midnight" }
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" width="1600" height="640">
+<defs><style>@font-face{font-family:H;src:local(x);font-weight:700}
+@font-face{font-family:H;src:local(x);font-weight:500}
+@font-face{font-family:B;src:local(x);font-weight:400}
+@font-face{font-family:B;src:local(x);font-weight:600}
+@font-face{font-family:M;src:local(x);font-weight:400}
+@font-face{font-family:M;src:local(x);font-weight:700}</style><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect width="1600" height="640" fill="#0b0f1c"/>
+<text x="60" y="70" font-family="JetBrains Mono, Menlo, monospace" font-weight="700" font-size="16" letter-spacing="3" fill="#F5C58A">HOW NAMECARD-KIT WORKS</text>
+<g transform="translate(60 120)"><rect width="300" height="110" rx="18" fill="#111a33" stroke="#B45309" stroke-width="2"/>
+ <text x="150" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">You tell Claude</text>
+ <text x="150" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">names, titles, contacts</text></g>
+<g transform="translate(60 270)"><rect width="300" height="110" rx="18" fill="#111a33" stroke="#B45309" stroke-width="2"/>
+ <text x="150" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Your brand</text>
+ <text x="150" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">colours, logo, links</text></g>
+<g transform="translate(60 420)"><rect width="300" height="110" rx="18" fill="#111a33" stroke="#B45309" stroke-width="2"/>
+ <text x="150" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Photos (optional)</text>
+ <text x="150" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">cut-out, photo or none</text></g>
+<g transform="translate(470 270)"><rect width="300" height="110" rx="18" fill="#111a33" stroke="#7C2D12" stroke-width="2"/>
+ <text x="150" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">card.config.json</text>
+ <text x="150" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">one file for the team</text></g>
+<g transform="translate(880 200)"><rect width="280" height="110" rx="18" fill="#111a33" stroke="#2563EB" stroke-width="2"/>
+ <text x="140" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">build.py</text>
+ <text x="140" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">HTML + vCard + QR</text></g>
+<g transform="translate(880 350)"><rect width="280" height="110" rx="18" fill="#111a33" stroke="#2563EB" stroke-width="2"/>
+ <text x="140" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">render.mjs</text>
+ <text x="140" y="77" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">Chrome → PNG + PDF</text></g>
+<g transform="translate(1270 90)"><rect width="290" height="100" rx="18" fill="#111a33" stroke="#0D9488" stroke-width="2"/>
+ <text x="145" y="42" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Print PDFs</text>
+ <text x="145" y="72" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">front, back, bleed</text></g>
+<g transform="translate(1270 210)"><rect width="290" height="100" rx="18" fill="#111a33" stroke="#0D9488" stroke-width="2"/>
+ <text x="145" y="42" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Save-contact QR</text>
+ <text x="145" y="72" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">card + vCard 3.0</text></g>
+<g transform="translate(1270 330)"><rect width="290" height="100" rx="18" fill="#111a33" stroke="#0D9488" stroke-width="2"/>
+ <text x="145" y="42" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Digital card</text>
+ <text x="145" y="72" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">phone page + .vcf</text></g>
+<g transform="translate(1270 450)"><rect width="290" height="100" rx="18" fill="#111a33" stroke="#0D9488" stroke-width="2"/>
+ <text x="145" y="42" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="22" fill="#F8FAFC">Website package</text>
+ <text x="145" y="72" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#94a3b8">upload to any host</text></g>
+<path d="M360,175 L470,300" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M360,325 L470,325" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M360,475 L470,350" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/>
+<path d="M770,325 L880,255" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M1020,310 L1020,350" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/>
+<path d="M1160,380 L1270,140" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M1160,395 L1270,260" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M1160,405 L1270,380" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/><path d="M1160,420 L1270,500" stroke="#64748b" stroke-width="2.5" marker-end="url(#a)" fill="none"/>
+<text x="1560" y="600" text-anchor="end" font-family="JetBrains Mono, Menlo, monospace" font-size="14" fill="#64748b">+ spot-gloss masks · previews · phone wallpaper</text>
+</svg>

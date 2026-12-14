@@ -1,0 +1,12 @@
+# Digital name cards: keep out of search engines, serve vCards as downloads
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+AddType text/vcard .vcf
+<FilesMatch "\.vcf$">
+  <IfModule mod_headers.c>
+    Header set Content-Disposition "attachment"
+  </IfModule>
+</FilesMatch>
+DirectoryIndex index.html
+Options -Indexes
