@@ -183,6 +183,8 @@ def slugify(s):
 
 def initials(name):
     w = [x for x in re.split(r"\s+", name.strip()) if x]
+    if len(w) > 2 and w[0].rstrip(".").lower() in ("mr", "ms", "mrs", "mdm", "dr", "miss", "prof"):
+        w = w[1:]  # honorifics are printed but not part of the monogram
     return (w[0][0] + (w[-1][0] if len(w) > 1 else "")).upper() if w else "?"
 
 
@@ -695,6 +697,27 @@ Options -Indexes
 """
 
 
+def apply_template(cfg):
+    """`"template": "<id>"` (see templates/INDEX.md) fills in colours, theme order, the back and the WhatsApp opener.
+    Anything set in the config itself wins."""
+    tid = cfg.get("template")
+    if not tid:
+        return cfg
+    f = ROOT / "templates" / f"{tid}.json"
+    if not f.exists():
+        raise SystemExit(f"unknown template: {tid} (see templates/INDEX.md)")
+    t = json.loads(f.read_text())
+    brand = cfg.setdefault("brand", {})
+    brand["colors"] = {**t["brand"]["colors"], **brand.get("colors", {})}
+    cfg["design"] = {**t.get("design", {}), **cfg.get("design", {})}
+    if not (brand.get("back_heading") or brand.get("tagline")):
+        cfg["back"] = {**t.get("back", {}), **cfg.get("back", {})}
+    else:
+        cfg["back"] = {"lines": t.get("back", {}).get("lines", []), **cfg.get("back", {})}
+    cfg["digital"] = {**t.get("digital", {}), **cfg.get("digital", {})}
+    return cfg
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="card.config.json")
@@ -703,7 +726,7 @@ def main():
     a = ap.parse_args()
     cfg_path = Path(a.config).resolve()
     cfg_dir = cfg_path.parent
-    cfg = json.loads(cfg_path.read_text())
+    cfg = apply_template(json.loads(cfg_path.read_text()))
     out = Path(a.out)
 
     def asset(rel):

@@ -1,0 +1,63 @@
+{
+  "id": "florist",
+  "name": "Florist",
+  "group": "Retail",
+  "keywords": [
+    "florist",
+    "flowers",
+    "bouquet",
+    "hampers",
+    "gifts"
+  ],
+  "mood": "romantic, fresh, natural",
+  "brand": {
+    "colors": {
+      "primary": "#BE185D",
+      "secondary": "#15803D",
+      "dark": "#1C1016",
+      "light": "#FDF7F9"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Fresh blooms, same-day delivery",
+    "lines": [
+      "Bouquets · Hampers · Events"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to order a bouquet for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Shop bouquets",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Florist & Owner",
+      "Lead Florist"
+    ],
+    "tips": "Works well one-sided with a Shop QR on the front."
+  },
+  "demo": {
+    "business": "Petal Street Florals",
+    "person": "Amelia Wong",
+    "title": "Florist & Owner"
+  }
+}

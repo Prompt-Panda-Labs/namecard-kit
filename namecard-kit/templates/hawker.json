@@ -1,0 +1,65 @@
+{
+  "id": "hawker",
+  "name": "Hawker / zi char stall",
+  "group": "Food & drink",
+  "keywords": [
+    "hawker",
+    "zi char",
+    "kopitiam",
+    "food stall",
+    "chicken rice",
+    "nasi lemak",
+    "prata"
+  ],
+  "mood": "heritage, honest, local",
+  "brand": {
+    "colors": {
+      "primary": "#B91C1C",
+      "secondary": "#0F766E",
+      "dark": "#1A1210",
+      "light": "#FBF5EC"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Family recipe since our grandparents' time",
+    "lines": [
+      "Stall #01-23 · Example Food Centre · Closed Mondays"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to pre-order "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Find us",
+        "icon": "map"
+      },
+      {
+        "label": "Pre-order",
+        "icon": "whatsapp"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Owner",
+      "Second-generation Owner"
+    ],
+    "tips": "Large readable type; stall number on the front."
+  },
+  "demo": {
+    "business": "Ah Seng Family Kitchen",
+    "person": "Ong Kok Seng",
+    "title": "Owner"
+  }
+}

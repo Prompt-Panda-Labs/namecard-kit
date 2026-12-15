@@ -1,0 +1,68 @@
+{
+  "id": "tuition",
+  "name": "Tuition / enrichment centre",
+  "group": "Education",
+  "keywords": [
+    "tuition",
+    "enrichment",
+    "learning centre",
+    "psle",
+    "o level",
+    "a level",
+    "math",
+    "science",
+    "phonics"
+  ],
+  "mood": "trustworthy, bright, focused",
+  "brand": {
+    "colors": {
+      "primary": "#1D4ED8",
+      "secondary": "#F59E0B",
+      "dark": "#0B1226",
+      "light": "#F5F8FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Small classes, big results",
+    "lines": [
+      "P1 – JC · Maths · Science · English"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about classes for my child in "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a trial class",
+        "icon": "calendar"
+      },
+      {
+        "label": "Timetable",
+        "icon": "link"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Centre Director",
+      "Senior Tutor",
+      "Tutor"
+    ],
+    "tips": "Navy + gold; paper first (parents keep it)."
+  },
+  "demo": {
+    "business": "Bright Path Learning",
+    "person": "Mr Raymond Goh",
+    "title": "Centre Director"
+  }
+}

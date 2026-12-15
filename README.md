@@ -4,9 +4,9 @@
 
 ![Team name cards, print + phone, in one go](docs/images/hero.png)
 
-You run a kopi roastery, a hawker-to-café upgrade, an aircon servicing business, a florist or a one-person consultancy. You need name cards that look like a design agency made them, and a digital card people can save to their phone in one scan. You don't want to fight with design software or pay per card.
+You run a café, a bubble tea or matcha bar, a nail or lash studio, a hair salon, a spa, a gym, a padel or pickleball club, a tuition centre, a swim school, a pet groomer, a boutique, a luxury consignment store, a renovation firm, a property agency or a one-person consultancy. You need name cards that look like a design agency made them, and a digital card people can save to their phone in one scan. You don't want to fight with design software or pay per card.
 
-`namecard-kit` is a free [Claude skill](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Claude interviews you like a designer would (one- or two-sided? what goes on the front and back? your brand kit, any style references?), shows you the design for sign-off, then delivers three things for every person on your team:
+`namecard-kit` is a free [Claude skill] with **44 ready-made templates for popular Singapore small businesses** ([see them all](docs/templates.md)). Its first question is what kind of business you run. If yours isn't listed, Claude asks for a reference link or researches businesses like yours. It(https://support.claude.com/en/articles/12512180-use-skills-in-claude). interviews you like a designer would (what's your business? one- or two-sided? what goes on the front and back? your brand kit, any style references?), shows you the design for sign-off, then delivers three things for every person on your team:
 
 1. **Printable name cards** in your brand: print-ready PDFs (2 mm bleed, 600 dpi) in three themes built from your brand kit, one- or two-sided, with optional QR codes on the front.
 2. **A digital name card to carry around**: phone wallpapers sized for iPhone and Android, plus a scan-to-save QR card. Anyone's camera, on iPhone or Android, adds you to their contacts. No app needed.
@@ -26,6 +26,31 @@ Files are saved where you want them: Google Drive, your Downloads folder, or bot
 
 ▶ Full-quality video: [how-it-works.mp4](docs/videos/how-it-works.mp4)
 
+### Built for your industry, whatever it is
+
+![44 business templates](docs/images/templates.png)
+
+Claude's first question is **"What kind of business is it?"**. Then:
+
+1. **Your trade is on the list** (44 templates across food & drink, retail, pets, beauty, fitness, education, events, home services and professional services): Claude starts from that template. It sets colours, theme order, the back of the card (heading, services, hours), the QR codes your customers expect (menu, booking, shop, Maps) and a WhatsApp opener that suits your trade. Your own brand kit always wins.
+2. **It's close** ("durian delivery", "kids' coding class"): Claude suggests the nearest one or two templates and you pick.
+3. **It's something new**: Claude asks you to either share 1-3 reference links (your Instagram, your website, or businesses whose look you like), or let it research businesses like yours. It comes back with a short style brief (palette, mood, card back, QR codes) for you to approve before it builds anything. It never copies another business's logo or artwork.
+
+![Templates tour](docs/gifs/templates-tour.gif)
+
+▶ Full-quality video: [templates-tour.mp4](docs/videos/templates-tour.mp4) · Every template with its front and back: [docs/templates.md](docs/templates.md)
+
+| Group | Templates |
+| --- | --- |
+| Food & drink | Café, bakery, mini mart, bubble tea, matcha bar, açaí bowls, ice cream & gelato, healthy meal prep / protein delivery, fast food, hawker & zi char, catering |
+| Retail | Fashion boutique, cosmetics & skincare, luxury pre-loved consignment, florist, phone & gadget repair |
+| Pets | Pet grooming, pet accessories & supplies, boarding / training / daycare, designer pets & breeders |
+| Beauty & wellness | Nail salon, lash & brow studio, hair salon / barber, spa & massage, aesthetics clinic, TCM / physio |
+| Fitness & sport | Gym / personal trainer, yoga & pilates, bouldering, pickleball, padel |
+| Education | Tuition & enrichment, swimming school, dance studio, music & art school |
+| Events | Social mixers, wedding & event planners, photography |
+| Home & professional services | Renovation & interior design, aircon & home services, cleaning & laundry, car detailing, property agents, consultants & freelancers |
+
 ### No photo? No problem.
 
 The design adapts to what you have, so every card looks intentional:
@@ -42,7 +67,7 @@ The design adapts to what you have, so every card looks intentional:
 
 ### Made for Singapore (and anywhere else)
 
-The demo is a fictional Singapore kopi roastery, Kopi Kettle Roasters: +65 numbers, a 90 x 54 mm card (the local standard), opening hours and a unit number on the back, and a WhatsApp button that opens a chat with a friendly opener already typed. US, EU, Japan and Australia sizes are built in too.
+The walkthrough demo uses one fictional business, a Singapore kopi roastery called Kopi Kettle Roasters, so you can follow one team from start to finish. The same steps work for any of the 44 templates above. The demo shows +65 numbers, a 90 x 54 mm card (the local standard), opening hours and a unit number on the back, and a WhatsApp button that opens a chat with a friendly opener already typed. US, EU, Japan and Australia sizes are built in too.
 
 ### Your brand, not ours
 
@@ -82,7 +107,10 @@ A phone-first page for each person. One row of buttons (Call · WhatsApp · Emai
 
 ```mermaid
 flowchart TD
-  S[One-sided or two-sided?] --> P[Each person: name, title, email, phone, WhatsApp?, photo optional]
+  BT[What kind of business is it?] -->|on the list| TP[Start from that template]
+  BT -->|not on the list| RF[Share reference links, or let Claude research your trade]
+  RF --> TP
+  TP --> S[One-sided or two-sided?] --> P[Each person: name, title, email, phone, WhatsApp?, photo optional]
   P --> F[Front extras: website, address, QR codes on the front?]
   F --> B[Back: tagline, QR codes, services, hours, or just the logo]
   B --> K[Brand kit: logo, colours, fonts, card size]
@@ -133,9 +161,13 @@ flowchart LR
 2. Add it as a skill: see [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) (Skills must be turned on, along with code execution).
 3. Start a chat and say something like:
 
-> Make name cards for my team at Kopi Kettle Roasters. Brand kit attached.
+> Make name cards for my team at our bubble tea shop. Brand kit attached.
 
-Claude takes it from there: it asks whether the card is one- or two-sided, collects each person's details, checks what you want on the front and back, looks at your brand kit and any style references, asks which socials to show, where to host the live card and where to save the files, and shows you a preview before making the final files.
+> I run a nail studio and need cards for me and two artists.
+
+> We're a pickleball club. Cards for our three coaches, with a court booking QR on the back.
+
+Claude takes it from there: it confirms your type of business and picks a template (or asks for a reference link, or offers to research your trade), asks whether the card is one- or two-sided, collects each person's details, checks what you want on the front and back, looks at your brand kit and any style references, asks which socials to show, where to host the live card and where to save the files, and shows you a preview before making the final files.
 
 ### In Claude Code
 
@@ -159,13 +191,14 @@ python3 scripts/package.py output            # zips in output/downloads/
 open output/lim-jia-hui/preview/midnight.png
 ```
 
-Copy `card.config.example.json`, fill in your details and run the same two commands.
+Copy `card.config.example.json`, fill in your details and run the same two commands. To start from a business template, add one line, for example `"template": "bubble-tea"` (ids are in [namecard-kit/templates/INDEX.md](namecard-kit/templates/INDEX.md)).
 
 ## What you need to provide
 
 | The card | |
 | --- | --- |
-| One-sided or two-sided | Claude asks first |
+| Your type of business | Claude asks first and picks a template (or asks for references / researches it) |
+| One-sided or two-sided | Yes |
 | Front extras (website, address, QR codes) | Optional |
 | Back content (tagline, QR codes, services, hours, logo only) | Two-sided cards |
 | Style references (images, PDFs, links) | Optional; Claude emulates them |
@@ -194,6 +227,7 @@ Full config reference: [namecard-kit/SKILL.md](namecard-kit/SKILL.md#config-refe
 namecard-kit/                   <- the skill (this folder is what the zip contains)
   SKILL.md                      instructions Claude follows
   card.config.example.json      a blank config to copy
+  templates/                    44 business templates + INDEX.md (colours, card backs, QR ideas)
   scripts/build.py              layout, themes, vCards, QR codes, website folder
   scripts/render.mjs            PNG, PDF, previews, phone images (Chrome via Playwright)
   scripts/fix_pdfs.py           makes PDFs exactly trim + bleed (no white edges)
@@ -232,7 +266,7 @@ dist/namecard-kit.zip           the downloadable skill
 - Layout ideas and inspiration from the `business-card` skill in [lovstudio/skills](https://github.com/lovstudio/skills) (MIT). Thank you!
 - QR codes by [segno](https://github.com/heuer/segno); PDFs tidied with [pypdf](https://github.com/py-pdf/pypdf); rendering by [Playwright](https://playwright.dev).
 - Fonts: [Space Grotesk](https://github.com/floriankarsten/space-grotesk), [Inter](https://github.com/rsms/inter), [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), all under the SIL Open Font License 1.1.
-- The demos are set in Singapore: **Kopi Kettle Roasters** (a small-batch kopi roastery and café), **Breezeway Aircon** and **Orchid Lane Florist**. All people, businesses, addresses, phone numbers, emails and illustrations are fictional; the +65 numbers are made up for the demo and must not be dialled, and the websites use the reserved `.example` domain.
+- The demos are set in Singapore: **Kopi Kettle Roasters** (a small-batch kopi roastery and café), **Breezeway Aircon** and **Orchid Lane Florist**. The 44 template samples are fictional too. All people, businesses, addresses, phone numbers, emails and illustrations are fictional; the +65 numbers are made up for the demo and must not be dialled, and the websites use the reserved `.example` domain.
 
 ## License
 

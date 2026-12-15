@@ -1,0 +1,64 @@
+{
+  "id": "nails",
+  "name": "Nail salon",
+  "group": "Beauty",
+  "keywords": [
+    "nails",
+    "manicure",
+    "pedicure",
+    "gel nails",
+    "nail art",
+    "nail salon"
+  ],
+  "mood": "glossy, fun, detailed",
+  "brand": {
+    "colors": {
+      "primary": "#E11D48",
+      "secondary": "#A855F7",
+      "dark": "#1E1018",
+      "light": "#FFF5F7"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Nail art that turns heads",
+    "lines": [
+      "Gel · Extensions · Nail art · Walk-ins welcome"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a manicure on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book now",
+        "icon": "calendar"
+      },
+      {
+        "label": "Designs",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder & Nail Artist",
+      "Senior Nail Artist"
+    ],
+    "tips": "Spot gloss mask = glossy name, on-brand."
+  },
+  "demo": {
+    "business": "Gloss Theory Nails",
+    "person": "Michelle Tay",
+    "title": "Founder & Nail Artist"
+  }
+}

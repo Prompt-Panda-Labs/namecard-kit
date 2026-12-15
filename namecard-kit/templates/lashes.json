@@ -1,0 +1,63 @@
+{
+  "id": "lashes",
+  "name": "Lash & brow studio",
+  "group": "Beauty",
+  "keywords": [
+    "lashes",
+    "lash extensions",
+    "brows",
+    "brow embroidery",
+    "lash lift"
+  ],
+  "mood": "soft, elegant, feminine",
+  "brand": {
+    "colors": {
+      "primary": "#9F1239",
+      "secondary": "#D4A5A5",
+      "dark": "#1A0F12",
+      "light": "#FFF7F5"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Wake up ready",
+    "lines": [
+      "Classic · Volume · Lash lift · Brow shaping"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book lashes on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book now",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Aftercare",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Founder & Lash Artist",
+      "Lash Artist"
+    ],
+    "tips": "Dusty rose paper theme."
+  },
+  "demo": {
+    "business": "Flutter Room Studio",
+    "person": "Bella Ong",
+    "title": "Founder & Lash Artist"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "real-estate",
+  "name": "Property agent",
+  "group": "Professional",
+  "keywords": [
+    "property agent",
+    "real estate",
+    "realtor",
+    "hdb resale",
+    "condo"
+  ],
+  "mood": "professional, trustworthy, polished",
+  "brand": {
+    "colors": {
+      "primary": "#1E3A8A",
+      "secondary": "#B45309",
+      "dark": "#0A1024",
+      "light": "#F7F8FB"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Buying, selling or renting, made simple",
+    "lines": [
+      "HDB · Condo · Landed · Free valuation"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Listings",
+        "icon": "link"
+      },
+      {
+        "label": "Free valuation",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Senior Associate",
+      "Associate Division Director"
+    ],
+    "tips": "Add the agency licence + registration number via front.extra."
+  },
+  "demo": {
+    "business": "Keystone Homes",
+    "person": "Melvin Ong",
+    "title": "Senior Associate"
+  }
+}

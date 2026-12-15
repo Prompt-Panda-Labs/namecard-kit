@@ -1,0 +1,69 @@
+{
+  "id": "cafe",
+  "name": "Café / coffee shop",
+  "group": "Food & drink",
+  "keywords": [
+    "cafe",
+    "coffee",
+    "kopi",
+    "roastery",
+    "brunch",
+    "espresso"
+  ],
+  "mood": "warm, roasted, neighbourhood",
+  "brand": {
+    "colors": {
+      "primary": "#B45309",
+      "secondary": "#7C2D12",
+      "dark": "#1C1210",
+      "light": "#FBF5EC"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Freshly brewed, every morning",
+    "lines": [
+      "Open daily 8am – 6pm · Blk 123 Example Ave #01-01"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Order online",
+        "icon": "shop"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Owner & Head Barista",
+      "Café Manager",
+      "Barista"
+    ],
+    "tips": "Coffee-brown + a warm accent. Menu QR on the back."
+  },
+  "demo": {
+    "business": "Morning Ritual Coffee",
+    "person": "Tan Wei Ling",
+    "title": "Owner & Head Barista"
+  }
+}

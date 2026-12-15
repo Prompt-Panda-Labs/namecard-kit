@@ -1,0 +1,61 @@
+{
+  "id": "padel",
+  "name": "Padel club",
+  "group": "Fitness",
+  "keywords": [
+    "padel",
+    "padel court",
+    "racket"
+  ],
+  "mood": "premium, energetic, social",
+  "brand": {
+    "colors": {
+      "primary": "#1D4ED8",
+      "secondary": "#22D3EE",
+      "dark": "#0A0F1E",
+      "light": "#F4F8FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Play padel, meet people",
+    "lines": [
+      "Courts · Coaching · Leagues"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a padel court on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a court",
+        "icon": "calendar"
+      },
+      {
+        "label": "Coaching",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Club Director",
+      "Padel Coach"
+    ],
+    "tips": "Court-blue + electric cyan."
+  },
+  "demo": {
+    "business": "Glasswall Padel Club",
+    "person": "Sofia Ramirez",
+    "title": "Club Director"
+  }
+}

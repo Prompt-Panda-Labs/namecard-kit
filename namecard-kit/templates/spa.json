@@ -1,0 +1,64 @@
+{
+  "id": "spa",
+  "name": "Spa & massage",
+  "group": "Beauty",
+  "keywords": [
+    "spa",
+    "massage",
+    "facial",
+    "wellness",
+    "reflexology",
+    "body treatment"
+  ],
+  "mood": "serene, natural, restorative",
+  "brand": {
+    "colors": {
+      "primary": "#0F766E",
+      "secondary": "#C2A878",
+      "dark": "#0C1615",
+      "light": "#F5F7F2"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Breathe out. We've got you.",
+    "lines": [
+      "Massage · Facials · Couple rooms"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a massage on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a treatment",
+        "icon": "calendar"
+      },
+      {
+        "label": "Treatments",
+        "icon": "link"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Spa Director",
+      "Senior Therapist"
+    ],
+    "tips": "Sage/teal + sand; emboss the window for touch."
+  },
+  "demo": {
+    "business": "Stillwater Spa",
+    "person": "Mei Ling Chua",
+    "title": "Spa Director"
+  }
+}

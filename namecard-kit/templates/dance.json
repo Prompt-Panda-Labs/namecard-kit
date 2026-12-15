@@ -1,0 +1,68 @@
+{
+  "id": "dance",
+  "name": "Dance studio",
+  "group": "Education",
+  "keywords": [
+    "dance",
+    "ballet",
+    "k-pop dance",
+    "hip hop",
+    "dance class",
+    "latin"
+  ],
+  "mood": "expressive, rhythmic, vibrant",
+  "brand": {
+    "colors": {
+      "primary": "#C026D3",
+      "secondary": "#F43F5E",
+      "dark": "#170C1A",
+      "light": "#FDF6FE"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "midnight",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Find your rhythm",
+    "lines": [
+      "Kids · Adults · K-pop · Ballet · Hip hop"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to try a dance class "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Class schedule",
+        "icon": "calendar"
+      },
+      {
+        "label": "Trial class",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      }
+    ],
+    "titles": [
+      "Artistic Director",
+      "Dance Instructor"
+    ],
+    "tips": "Magenta + coral; gradient first."
+  },
+  "demo": {
+    "business": "Stage Left Dance Co.",
+    "person": "Alyssa Lee",
+    "title": "Artistic Director"
+  }
+}

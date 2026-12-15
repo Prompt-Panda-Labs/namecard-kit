@@ -1,0 +1,63 @@
+{
+  "id": "pet-grooming",
+  "name": "Pet grooming",
+  "group": "Pets",
+  "keywords": [
+    "pet grooming",
+    "dog grooming",
+    "cat grooming",
+    "pet spa",
+    "groomer"
+  ],
+  "mood": "clean, gentle, cheerful",
+  "brand": {
+    "colors": {
+      "primary": "#0EA5E9",
+      "secondary": "#F472B6",
+      "dark": "#0F1720",
+      "light": "#F5FBFF"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Gentle grooming, happy tails",
+    "lines": [
+      "Bath · Cut · Nail trim · Pick-up available"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book grooming for my "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a groom",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder & Head Groomer",
+      "Groomer"
+    ],
+    "tips": "Booking QR first."
+  },
+  "demo": {
+    "business": "Fluff & Fold Grooming",
+    "person": "Priscilla Yeo",
+    "title": "Founder & Head Groomer"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "bakery",
+  "name": "Bakery / patisserie",
+  "group": "Food & drink",
+  "keywords": [
+    "bakery",
+    "bread",
+    "cake",
+    "patisserie",
+    "pastry",
+    "home baker",
+    "kueh",
+    "bakes"
+  ],
+  "mood": "buttery, cosy, handmade",
+  "brand": {
+    "colors": {
+      "primary": "#D97706",
+      "secondary": "#9D174D",
+      "dark": "#2A1A12",
+      "light": "#FFF8EE"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Baked fresh at dawn",
+    "lines": [
+      "Custom cakes · Pre-order 3 days ahead"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to order "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Order a cake",
+        "icon": "shop"
+      },
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Head Baker",
+      "Pastry Chef",
+      "Owner"
+    ],
+    "tips": "Cream paper theme first; cake-order QR."
+  },
+  "demo": {
+    "business": "Golden Crumb Bakehouse",
+    "person": "Siti Rahmah",
+    "title": "Head Baker"
+  }
+}

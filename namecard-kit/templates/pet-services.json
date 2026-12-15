@@ -1,0 +1,64 @@
+{
+  "id": "pet-services",
+  "name": "Pet boarding, training & daycare",
+  "group": "Pets",
+  "keywords": [
+    "pet boarding",
+    "dog training",
+    "daycare",
+    "pet sitting",
+    "dog walking",
+    "pet hotel"
+  ],
+  "mood": "trusted, active, warm",
+  "brand": {
+    "colors": {
+      "primary": "#65A30D",
+      "secondary": "#F59E0B",
+      "dark": "#12180C",
+      "light": "#F8FBF2"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Care like family, while you're away",
+    "lines": [
+      "Boarding · Daycare · Obedience classes"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about boarding for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a stay",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Reviews",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Founder & Trainer",
+      "Head of Care"
+    ],
+    "tips": "Leafy green + sunny accent."
+  },
+  "demo": {
+    "business": "Happy Paws Lodge",
+    "person": "Bryan Chua",
+    "title": "Founder & Trainer"
+  }
+}

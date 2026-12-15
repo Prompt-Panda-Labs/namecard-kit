@@ -1,0 +1,70 @@
+{
+  "id": "fashion",
+  "name": "Fashion boutique",
+  "group": "Retail",
+  "keywords": [
+    "fashion",
+    "boutique",
+    "clothing",
+    "apparel",
+    "streetwear",
+    "modest wear",
+    "dresses"
+  ],
+  "mood": "editorial, chic, confident",
+  "brand": {
+    "colors": {
+      "primary": "#111827",
+      "secondary": "#BE185D",
+      "dark": "#0A0A0F",
+      "light": "#FAF7F5"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "New drops every Friday",
+    "lines": [
+      "Sizes XS – XXL · Free alterations"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! Is this piece available: "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Shop online",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      },
+      {
+        "label": "Visit us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder & Creative Director",
+      "Stylist",
+      "Store Manager"
+    ],
+    "tips": "Monochrome + one fashion accent. Editorial paper theme."
+  },
+  "demo": {
+    "business": "Linen & Line Studio",
+    "person": "Rachel Teo",
+    "title": "Founder & Creative Director"
+  }
+}

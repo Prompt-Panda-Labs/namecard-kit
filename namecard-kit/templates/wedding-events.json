@@ -1,0 +1,64 @@
+{
+  "id": "wedding-events",
+  "name": "Wedding & event planner",
+  "group": "Events",
+  "keywords": [
+    "wedding",
+    "event planner",
+    "planner",
+    "decor",
+    "solemnisation",
+    "bridal"
+  ],
+  "mood": "romantic, elegant, organised",
+  "brand": {
+    "colors": {
+      "primary": "#B76E79",
+      "secondary": "#C9A96E",
+      "dark": "#1A1214",
+      "light": "#FFF9F7"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Your day, beautifully handled",
+    "lines": [
+      "Weddings · Solemnisations · Corporate events"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! We're planning an event on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Portfolio",
+        "icon": "link"
+      },
+      {
+        "label": "Check our dates",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Lead Planner",
+      "Founder"
+    ],
+    "tips": "Rose gold + champagne; emboss works beautifully."
+  },
+  "demo": {
+    "business": "Ever After Events",
+    "person": "Valerie Lim",
+    "title": "Lead Planner"
+  }
+}

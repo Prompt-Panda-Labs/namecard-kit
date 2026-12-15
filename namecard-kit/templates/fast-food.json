@@ -1,0 +1,70 @@
+{
+  "id": "fast-food",
+  "name": "Fast food / burgers / fried chicken",
+  "group": "Food & drink",
+  "keywords": [
+    "fast food",
+    "burger",
+    "fried chicken",
+    "fries",
+    "wings",
+    "hotdog",
+    "quick service"
+  ],
+  "mood": "loud, hungry, bold",
+  "brand": {
+    "colors": {
+      "primary": "#DC2626",
+      "secondary": "#FACC15",
+      "dark": "#1A0E0A",
+      "light": "#FFF9EC"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "midnight",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Hot, fast and made to order",
+    "lines": [
+      "Open till late · Catering for parties"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about catering for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Order online",
+        "icon": "shop"
+      },
+      {
+        "label": "Catering",
+        "icon": "calendar"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Owner",
+      "Restaurant Manager",
+      "Catering Manager"
+    ],
+    "tips": "Ketchup red + mustard yellow."
+  },
+  "demo": {
+    "business": "Flame Stack Burgers",
+    "person": "Daniel Lim",
+    "title": "Owner"
+  }
+}

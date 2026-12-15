@@ -1,0 +1,64 @@
+{
+  "id": "pet-accessories",
+  "name": "Pet accessories & supplies",
+  "group": "Pets",
+  "keywords": [
+    "pet shop",
+    "pet supplies",
+    "pet accessories",
+    "dog collar",
+    "cat toys",
+    "pet food"
+  ],
+  "mood": "cheerful, playful, caring",
+  "brand": {
+    "colors": {
+      "primary": "#F97316",
+      "secondary": "#14B8A6",
+      "dark": "#1A140F",
+      "light": "#FFF8F1"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Everything your pet will love",
+    "lines": [
+      "Fresh food · Toys · Harnesses · Free delivery over $60"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! Do you have this for my pet: "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Shop online",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder",
+      "Store Manager"
+    ],
+    "tips": "Warm orange + teal."
+  },
+  "demo": {
+    "business": "Wag & Whisker Supply",
+    "person": "Kelly Ho",
+    "title": "Founder"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "bubble-tea",
+  "name": "Bubble tea shop",
+  "group": "Food & drink",
+  "keywords": [
+    "bubble tea",
+    "boba",
+    "milk tea",
+    "brown sugar",
+    "tea shop"
+  ],
+  "mood": "playful, sweet, pop",
+  "brand": {
+    "colors": {
+      "primary": "#8B5E3C",
+      "secondary": "#EC4899",
+      "dark": "#1E1418",
+      "light": "#FFF5F8"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "midnight",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Shake it, sip it, love it",
+    "lines": [
+      "Less sugar? Just ask · Delivery on major apps"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Order online",
+        "icon": "shop"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Founder",
+      "Outlet Manager",
+      "Drink Specialist"
+    ],
+    "tips": "Gradient theme first; TikTok + Instagram up front."
+  },
+  "demo": {
+    "business": "Pearl & Puff Tea Bar",
+    "person": "Chloe Ng",
+    "title": "Founder"
+  }
+}

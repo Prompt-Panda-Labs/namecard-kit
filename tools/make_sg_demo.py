@@ -8,6 +8,7 @@ R = Path(__file__).resolve().parent.parent
 b = json.loads((R / "tools" / "demo_brand.json").read_text())
 d = b["domain"]
 cafe = {
+    "template": "cafe",
     "brand": {
         "name": b["name"], "website": f"https://{d}",
         "logo_light": "assets/logo-light.png", "logo_dark": "assets/logo-dark.png", "mark": "assets/mark.png",
@@ -34,6 +35,7 @@ cafe = {
     "digital": {"theme": "midnight", "whatsapp": True, "whatsapp_text": "Hi! I'm enquiring about ", "base_url": f"https://{d}/card"},
 }
 aircon = {
+    "template": "aircon",
     "brand": {"name": "Breezeway Aircon", "contact_org": "Breezeway Aircon Services", "website": "https://breezeway.example",
               "colors": {"primary": "#1D4ED8", "secondary": "#0D9488", "dark": "#06121F", "light": "#F1F7FB"}},
     "people": [{"name": "Rajesh Kumar", "title": "Owner & Lead Technician", "email": "rajesh@breezeway.example", "phone": "+65 8000 0114"}],
@@ -44,6 +46,7 @@ aircon = {
     "digital": {"theme": "midnight"},
 }
 florist = {
+    "template": "florist",
     "brand": {"name": "Orchid Lane", "contact_org": "Orchid Lane Florist", "website": "https://orchidlane.example",
               "colors": {"primary": "#BE185D", "secondary": "#15803D", "dark": "#1A0F14", "light": "#FDF6F8"}},
     "people": [{"name": "Nur Aisyah", "given_name": "Nur Aisyah", "family_name": "", "title": "Florist & Owner",

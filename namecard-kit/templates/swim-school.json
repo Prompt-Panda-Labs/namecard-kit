@@ -1,0 +1,63 @@
+{
+  "id": "swim-school",
+  "name": "Swimming school",
+  "group": "Education",
+  "keywords": [
+    "swimming",
+    "swim school",
+    "swim lessons",
+    "kids swimming",
+    "lifesaving"
+  ],
+  "mood": "fresh, safe, splashy",
+  "brand": {
+    "colors": {
+      "primary": "#0284C7",
+      "secondary": "#2DD4BF",
+      "dark": "#06131D",
+      "light": "#F2FAFE"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Confident swimmers, safe for life",
+    "lines": [
+      "Kids · Adults · SwimSafer levels · Condo pools"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like swim lessons for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a trial lesson",
+        "icon": "calendar"
+      },
+      {
+        "label": "Class schedule",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Head Coach",
+      "Swim Instructor"
+    ],
+    "tips": "Pool blue + aqua."
+  },
+  "demo": {
+    "business": "Blue Lane Swim School",
+    "person": "Kenneth Ang",
+    "title": "Head Coach"
+  }
+}

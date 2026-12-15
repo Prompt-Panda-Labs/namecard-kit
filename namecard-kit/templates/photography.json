@@ -1,0 +1,63 @@
+{
+  "id": "photography",
+  "name": "Photography / videography",
+  "group": "Events",
+  "keywords": [
+    "photographer",
+    "photography",
+    "videography",
+    "studio",
+    "portrait"
+  ],
+  "mood": "cinematic, minimal, striking",
+  "brand": {
+    "colors": {
+      "primary": "#111827",
+      "secondary": "#EF4444",
+      "dark": "#09090B",
+      "light": "#F7F7F7"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "paper",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Stories worth framing",
+    "lines": [
+      "Weddings · Portraits · Brand shoots"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a shoot for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Portfolio",
+        "icon": "link"
+      },
+      {
+        "label": "Book a shoot",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Lead Photographer",
+      "Creative Director"
+    ],
+    "tips": "Use a framed photo for the person."
+  },
+  "demo": {
+    "business": "Frame & Grain Studio",
+    "person": "Aaron Teo",
+    "title": "Lead Photographer"
+  }
+}

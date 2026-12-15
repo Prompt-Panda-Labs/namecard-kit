@@ -1,0 +1,69 @@
+{
+  "id": "cosmetics",
+  "name": "Cosmetics / skincare",
+  "group": "Retail",
+  "keywords": [
+    "cosmetics",
+    "skincare",
+    "makeup",
+    "beauty products",
+    "k-beauty",
+    "serum"
+  ],
+  "mood": "glowy, soft, premium",
+  "brand": {
+    "colors": {
+      "primary": "#DB2777",
+      "secondary": "#F9A8D4",
+      "dark": "#1F1218",
+      "light": "#FFF6F9"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Skincare made for humid days",
+    "lines": [
+      "Dermatologist-tested · Cruelty-free"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like skincare advice for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Shop online",
+        "icon": "shop"
+      },
+      {
+        "label": "Skin quiz",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      }
+    ],
+    "titles": [
+      "Founder",
+      "Skin Consultant",
+      "Brand Manager"
+    ],
+    "tips": "Soft pinks; spot gloss on the name looks great."
+  },
+  "demo": {
+    "business": "Dewlight Skin",
+    "person": "Jasmine Koh",
+    "title": "Founder"
+  }
+}

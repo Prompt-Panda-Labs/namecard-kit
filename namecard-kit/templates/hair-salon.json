@@ -1,0 +1,70 @@
+{
+  "id": "hair-salon",
+  "name": "Hair salon / barber",
+  "group": "Beauty",
+  "keywords": [
+    "hair salon",
+    "hairdresser",
+    "barber",
+    "haircut",
+    "colour",
+    "perm",
+    "barbershop"
+  ],
+  "mood": "stylish, sharp, modern",
+  "brand": {
+    "colors": {
+      "primary": "#0F172A",
+      "secondary": "#F59E0B",
+      "dark": "#0A0D14",
+      "light": "#F8F6F2"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "paper",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Cuts, colour and confidence",
+    "lines": [
+      "Cut · Colour · Treatment · Men & women"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a haircut on "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book now",
+        "icon": "calendar"
+      },
+      {
+        "label": "Price list",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Creative Director",
+      "Senior Stylist",
+      "Barber"
+    ],
+    "tips": "Charcoal + amber; midnight first."
+  },
+  "demo": {
+    "business": "Fringe & Fade Studio",
+    "person": "Jason Low",
+    "title": "Creative Director"
+  }
+}

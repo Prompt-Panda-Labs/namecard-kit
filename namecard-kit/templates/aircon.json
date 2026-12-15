@@ -1,0 +1,61 @@
+{
+  "id": "aircon",
+  "name": "Aircon servicing / home services",
+  "group": "Home services",
+  "keywords": [
+    "aircon",
+    "air con",
+    "plumber",
+    "electrician",
+    "handyman",
+    "cleaning",
+    "pest control"
+  ],
+  "mood": "cool, dependable, quick",
+  "brand": {
+    "colors": {
+      "primary": "#2563EB",
+      "secondary": "#0D9488",
+      "dark": "#081426",
+      "light": "#F3F8FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Cool homes, honest quotes",
+    "lines": [
+      "Servicing · Chemical wash · Installation"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a service for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a service",
+        "icon": "calendar"
+      },
+      {
+        "label": "Reviews",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Owner & Lead Technician",
+      "Technician"
+    ],
+    "tips": "Logo-led back (back.qr: []) is fine."
+  },
+  "demo": {
+    "business": "Coolbreeze Services",
+    "person": "Rajan Pillai",
+    "title": "Owner & Lead Technician"
+  }
+}

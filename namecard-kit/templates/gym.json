@@ -1,0 +1,65 @@
+{
+  "id": "gym",
+  "name": "Gym / personal trainer",
+  "group": "Fitness",
+  "keywords": [
+    "gym",
+    "personal trainer",
+    "pt",
+    "strength",
+    "crossfit",
+    "hiit",
+    "bootcamp"
+  ],
+  "mood": "strong, intense, motivating",
+  "brand": {
+    "colors": {
+      "primary": "#E11D48",
+      "secondary": "#F97316",
+      "dark": "#0D0D10",
+      "light": "#F8F8F8"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Stronger every week",
+    "lines": [
+      "1-to-1 PT · Small groups · Free trial session"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like a free trial session "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a free trial",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      }
+    ],
+    "titles": [
+      "Head Coach",
+      "Personal Trainer"
+    ],
+    "tips": "Black + hot red."
+  },
+  "demo": {
+    "business": "Iron District Gym",
+    "person": "Arif Zulkifli",
+    "title": "Head Coach"
+  }
+}

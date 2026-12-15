@@ -1,0 +1,63 @@
+{
+  "id": "aesthetics",
+  "name": "Aesthetics / facial clinic",
+  "group": "Beauty",
+  "keywords": [
+    "aesthetics",
+    "facial clinic",
+    "laser",
+    "skin clinic",
+    "hifu"
+  ],
+  "mood": "clinical, premium, trustworthy",
+  "brand": {
+    "colors": {
+      "primary": "#0369A1",
+      "secondary": "#E0C3A3",
+      "dark": "#0A121A",
+      "light": "#F6FAFD"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Results you can see",
+    "lines": [
+      "Consultation first · Doctor-led treatments"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book a consultation "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a consultation",
+        "icon": "calendar"
+      },
+      {
+        "label": "Treatments",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Clinic Director",
+      "Skin Therapist"
+    ],
+    "tips": "Calm blue + nude. Add licence/registration in front.extra."
+  },
+  "demo": {
+    "business": "Clearline Skin Studio",
+    "person": "Eunice Tan",
+    "title": "Clinic Director"
+  }
+}

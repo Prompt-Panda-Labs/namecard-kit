@@ -1,0 +1,63 @@
+{
+  "id": "matcha",
+  "name": "Matcha bar",
+  "group": "Food & drink",
+  "keywords": [
+    "matcha",
+    "hojicha",
+    "japanese tea",
+    "tea bar",
+    "tea house"
+  ],
+  "mood": "calm, earthy, Japanese-minimal",
+  "brand": {
+    "colors": {
+      "primary": "#4D7C0F",
+      "secondary": "#A3B18A",
+      "dark": "#141A10",
+      "light": "#F6F7EE"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Stone-milled matcha, whisked to order",
+    "lines": [
+      "Ceremonial · Latte · Soft serve"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Shop tins",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Founder & Tea Master",
+      "Head Barista"
+    ],
+    "tips": "Lots of white space; paper theme; no busy back."
+  },
+  "demo": {
+    "business": "Quiet Leaf Matcha",
+    "person": "Hana Lim",
+    "title": "Founder & Tea Master"
+  }
+}

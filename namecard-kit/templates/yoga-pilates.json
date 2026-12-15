@@ -1,0 +1,63 @@
+{
+  "id": "yoga-pilates",
+  "name": "Yoga / pilates studio",
+  "group": "Fitness",
+  "keywords": [
+    "yoga",
+    "pilates",
+    "reformer",
+    "barre",
+    "meditation"
+  ],
+  "mood": "calm, balanced, airy",
+  "brand": {
+    "colors": {
+      "primary": "#A16207",
+      "secondary": "#86A789",
+      "dark": "#16140F",
+      "light": "#FBF8F2"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Move with intention",
+    "lines": [
+      "Reformer · Mat · Prenatal · Intro pack for new members"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to try a class "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Class schedule",
+        "icon": "calendar"
+      },
+      {
+        "label": "Intro offer",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Studio Founder",
+      "Lead Instructor"
+    ],
+    "tips": "Sand + sage; paper first."
+  },
+  "demo": {
+    "business": "Balance Loft Studio",
+    "person": "Natalie Sim",
+    "title": "Studio Founder"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "minimart",
+  "name": "Mini mart / provision shop",
+  "group": "Food & drink",
+  "keywords": [
+    "mini mart",
+    "minimart",
+    "provision",
+    "grocery",
+    "convenience",
+    "sundry"
+  ],
+  "mood": "friendly, practical, bright",
+  "brand": {
+    "colors": {
+      "primary": "#16A34A",
+      "secondary": "#EAB308",
+      "dark": "#0F1A12",
+      "light": "#F7FBF4"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Your neighbourhood daily needs",
+    "lines": [
+      "Open 7am – 11pm · Delivery within 3 km"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! Do you have "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Order on WhatsApp",
+        "icon": "whatsapp"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      },
+      {
+        "label": "Promotions",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Owner",
+      "Store Manager"
+    ],
+    "tips": "Bold, legible, high contrast. Address line on the front."
+  },
+  "demo": {
+    "business": "Corner Daily Mart",
+    "person": "Lee Ah Huat",
+    "title": "Owner"
+  }
+}

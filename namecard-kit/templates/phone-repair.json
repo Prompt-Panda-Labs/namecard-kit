@@ -1,0 +1,63 @@
+{
+  "id": "phone-repair",
+  "name": "Phone & gadget repair",
+  "group": "Retail",
+  "keywords": [
+    "phone repair",
+    "screen repair",
+    "gadget",
+    "laptop repair",
+    "mobile accessories"
+  ],
+  "mood": "techy, fast, reliable",
+  "brand": {
+    "colors": {
+      "primary": "#2563EB",
+      "secondary": "#06B6D4",
+      "dark": "#0A1020",
+      "light": "#F4F8FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Fixed in 30 minutes, most models",
+    "lines": [
+      "Screens · Batteries · Water damage · 90-day warranty"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I need a repair quote for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Get a quote",
+        "icon": "whatsapp"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      },
+      {
+        "label": "Reviews",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Owner & Lead Technician",
+      "Technician"
+    ],
+    "tips": "Cool tech blues; midnight first."
+  },
+  "demo": {
+    "business": "QuickFix Mobile Lab",
+    "person": "Hafiz Rahman",
+    "title": "Owner & Lead Technician"
+  }
+}

@@ -182,14 +182,15 @@ await record('digital-card-demo', 1280, 720, `<html><head><style>${FONTS}body{ma
 // "how it works" mock-up: chat request -> cards appear -> print + phone
 const chat = [
   ['you', `Make name cards for my team at ${BRAND.name}. Brand kit attached.`],
-  ['claude', 'Happy to! Is it a two-sided card, or one side only?'],
-  ['you', 'Two-sided. Back: our tagline, opening hours, and QR codes for Instagram, bean orders and Google Maps.'],
-  ['you', `Lim Jia Hui, Founder & Head Roaster, jiahui@${BRAND.domain}, +65 8000 0142, photo attached. Priya Nair has no photo.`],
+  ['claude', 'Happy to! First: what kind of business is it?'],
+  ['you', 'A kopi roastery and café.'],
+  ['claude', "I'll start from the Café template (roasted browns, menu + order QR codes). Two-sided, or one side only?"],
+  ['you', `Two-sided: tagline, hours, QR codes for Instagram, bean orders and Maps. Lim Jia Hui, Founder & Head Roaster, jiahui@${BRAND.domain}, +65 8000 0142, photo attached.`],
   ['claude', 'Here is the preview: 3 people × 3 themes, print PDFs, iPhone + Android wallpapers and live cards. Happy with it?'],
 ];
 await record('how-it-works', 1280, 720, `<html><head><style>${FONTS}body{margin:0;${DESK};height:720px;overflow:hidden;font-family:B;color:#F8FAFC}
- .chat{position:absolute;left:50px;top:60px;width:520px;display:flex;flex-direction:column;gap:14px}
- .m{padding:14px 18px;border-radius:18px;font:400 17px/1.45 B;opacity:0;transform:translateY(12px);transition:all .45s}
+ .chat{position:absolute;left:50px;top:56px;width:520px;display:flex;flex-direction:column;gap:11px}
+ .m{padding:11px 16px;border-radius:18px;font:400 15.5px/1.42 B;opacity:0;transform:translateY(12px);transition:all .45s}
  .m.you{background:#1e2742;align-self:flex-end;border-bottom-right-radius:6px;max-width:470px}
  .m.claude{background:linear-gradient(135deg,#B45309,#7C2D12);border-bottom-left-radius:6px;max-width:480px}
  .m.on{opacity:1;transform:none}
@@ -213,7 +214,7 @@ await record('how-it-works', 1280, 720, `<html><head><style>${FONTS}body{margin:
     for (let i = 0; i <= text.length; i += 3) { await p.evaluate((t) => { document.getElementById('cur').innerHTML = t + '<span class="cur"></span>'; }, text.slice(0, i)); await p.waitForTimeout(who === 'you' ? 28 : 22); }
     await p.evaluate((t) => { const c = document.getElementById('cur'); c.textContent = t; c.removeAttribute('id'); }, text);
     await p.waitForTimeout(who === 'you' ? 500 : 300);
-    if (who === 'you' && text.startsWith('Lim')) await p.waitForTimeout(700);
+    if (who === 'you' && text.startsWith('Two-sided')) await p.waitForTimeout(700);
   }
   for (const id of ['t1', 'c1', 'c2', 'c3', 't2', 'ph']) {
     await p.evaluate((id) => { const el = document.getElementById(id); el.classList.add('on'); if (el.tagName === 'IMG') el.style.transform = el.style.transform.replace('translateY(30px) ', ''); }, id);

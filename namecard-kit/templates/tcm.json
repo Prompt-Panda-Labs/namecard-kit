@@ -1,0 +1,66 @@
+{
+  "id": "tcm",
+  "name": "TCM clinic / physio",
+  "group": "Beauty",
+  "keywords": [
+    "tcm",
+    "acupuncture",
+    "physio",
+    "physiotherapy",
+    "chiropractor",
+    "tuina",
+    "sports massage"
+  ],
+  "mood": "caring, grounded, professional",
+  "brand": {
+    "colors": {
+      "primary": "#7F1D1D",
+      "secondary": "#0F766E",
+      "dark": "#170E0E",
+      "light": "#FBF7F2"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Feel better, move better",
+    "lines": [
+      "Acupuncture · Tuina · Sports recovery"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book an appointment for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book now",
+        "icon": "calendar"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      },
+      {
+        "label": "Reviews",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Physician",
+      "Physiotherapist",
+      "Clinic Manager"
+    ],
+    "tips": "Calm paper theme first."
+  },
+  "demo": {
+    "business": "Harmony Root Clinic",
+    "person": "Dr Lim Mei Xin",
+    "title": "Physician"
+  }
+}

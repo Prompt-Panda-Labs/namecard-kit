@@ -1,0 +1,68 @@
+{
+  "id": "acai",
+  "name": "Açaí & smoothie bowls",
+  "group": "Food & drink",
+  "keywords": [
+    "acai",
+    "açaí",
+    "smoothie",
+    "bowl",
+    "juice",
+    "healthy dessert"
+  ],
+  "mood": "fresh, tropical, energetic",
+  "brand": {
+    "colors": {
+      "primary": "#6D28D9",
+      "secondary": "#F59E0B",
+      "dark": "#1A1026",
+      "light": "#FBF7FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "midnight",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Real fruit. Real energy.",
+    "lines": [
+      "Build your own bowl · Vegan options"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to order "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menu",
+        "icon": "link"
+      },
+      {
+        "label": "Order online",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder",
+      "Outlet Lead"
+    ],
+    "tips": "Açaí purple + mango accent."
+  },
+  "demo": {
+    "business": "Purple Wave Bowls",
+    "person": "Ryan Goh",
+    "title": "Founder"
+  }
+}

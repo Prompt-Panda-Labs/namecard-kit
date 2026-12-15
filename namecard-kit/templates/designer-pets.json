@@ -1,0 +1,66 @@
+{
+  "id": "designer-pets",
+  "name": "Designer pets & breeder",
+  "group": "Pets",
+  "keywords": [
+    "breeder",
+    "designer pets",
+    "puppies",
+    "kittens",
+    "pedigree",
+    "poodle",
+    "ragdoll",
+    "exotic pets"
+  ],
+  "mood": "premium, caring, refined",
+  "brand": {
+    "colors": {
+      "primary": "#7C3AED",
+      "secondary": "#D4A373",
+      "dark": "#150F1F",
+      "light": "#FBF8FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "paper",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Healthy, well-socialised companions",
+    "lines": [
+      "Health-checked · Licensed · Lifetime support"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about your upcoming litters "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Upcoming litters",
+        "icon": "link"
+      },
+      {
+        "label": "Book a visit",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Founder & Breeder",
+      "Puppy Concierge"
+    ],
+    "tips": "Premium violet + caramel. Always add the licence number via front.extra."
+  },
+  "demo": {
+    "business": "Velvet Paw Companions",
+    "person": "Grace Lau",
+    "title": "Founder & Breeder"
+  }
+}

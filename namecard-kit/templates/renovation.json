@@ -1,0 +1,64 @@
+{
+  "id": "renovation",
+  "name": "Renovation / interior design",
+  "group": "Home services",
+  "keywords": [
+    "renovation",
+    "interior design",
+    "id",
+    "carpentry",
+    "bto",
+    "hdb reno"
+  ],
+  "mood": "solid, modern, crafted",
+  "brand": {
+    "colors": {
+      "primary": "#78350F",
+      "secondary": "#64748B",
+      "dark": "#14110E",
+      "light": "#F7F5F1"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "midnight",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Homes built around how you live",
+    "lines": [
+      "HDB · Condo · Landed · Commercial"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like a quote for my "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Portfolio",
+        "icon": "link"
+      },
+      {
+        "label": "Free consultation",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Principal Designer",
+      "Project Manager"
+    ],
+    "tips": "Wood + slate; add licence number in front.extra."
+  },
+  "demo": {
+    "business": "Oak & Grid Interiors",
+    "person": "Benjamin Yap",
+    "title": "Principal Designer"
+  }
+}

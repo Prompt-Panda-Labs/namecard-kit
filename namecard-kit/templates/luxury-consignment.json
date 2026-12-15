@@ -1,0 +1,66 @@
+{
+  "id": "luxury-consignment",
+  "name": "Luxury pre-loved consignment",
+  "group": "Retail",
+  "keywords": [
+    "consignment",
+    "pre-loved",
+    "preloved",
+    "secondhand luxury",
+    "bags",
+    "watches",
+    "authenticated",
+    "resale"
+  ],
+  "mood": "exclusive, trustworthy, quiet luxury",
+  "brand": {
+    "colors": {
+      "primary": "#1F2937",
+      "secondary": "#B08D57",
+      "dark": "#0B0B0D",
+      "light": "#F7F4EE"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "paper",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Authenticated luxury, pre-loved",
+    "lines": [
+      "We buy · We consign · Every piece authenticated"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to consign "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Shop pieces",
+        "icon": "shop"
+      },
+      {
+        "label": "Sell with us",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Founder & Authenticator",
+      "Client Advisor"
+    ],
+    "tips": "Black + champagne gold. Emboss the window."
+  },
+  "demo": {
+    "business": "Second Atelier",
+    "person": "Victoria Chan",
+    "title": "Founder & Authenticator"
+  }
+}

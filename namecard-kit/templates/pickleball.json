@@ -1,0 +1,65 @@
+{
+  "id": "pickleball",
+  "name": "Pickleball club / coaching",
+  "group": "Fitness",
+  "keywords": [
+    "pickleball",
+    "paddle",
+    "court booking"
+  ],
+  "mood": "sunny, social, sporty",
+  "brand": {
+    "colors": {
+      "primary": "#65A30D",
+      "secondary": "#FACC15",
+      "dark": "#0F160A",
+      "light": "#FAFCF2"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Everyone's game",
+    "lines": [
+      "Court booking · Beginner clinics · Social nights"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to join a beginner clinic "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a court",
+        "icon": "calendar"
+      },
+      {
+        "label": "Clinics",
+        "icon": "link"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "WhatsApp group",
+        "icon": "whatsapp"
+      }
+    ],
+    "titles": [
+      "Head Coach",
+      "Club Manager"
+    ],
+    "tips": "Ball-green + yellow."
+  },
+  "demo": {
+    "business": "Dink Social Club",
+    "person": "Joel Tan",
+    "title": "Head Coach"
+  }
+}

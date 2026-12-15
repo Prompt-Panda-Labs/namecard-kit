@@ -1,0 +1,63 @@
+{
+  "id": "bouldering",
+  "name": "Bouldering / climbing gym",
+  "group": "Fitness",
+  "keywords": [
+    "bouldering",
+    "climbing",
+    "rock climbing",
+    "climbing gym"
+  ],
+  "mood": "adventurous, chalky, community",
+  "brand": {
+    "colors": {
+      "primary": "#EA580C",
+      "secondary": "#0891B2",
+      "dark": "#111316",
+      "light": "#F6F5F2"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "midnight",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Climb, fall, laugh, repeat",
+    "lines": [
+      "Day pass · Beginner classes · Kids climbing"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to book an intro climb for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a session",
+        "icon": "calendar"
+      },
+      {
+        "label": "Memberships",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Head Setter",
+      "Gym Manager",
+      "Coach"
+    ],
+    "tips": "Hold-colour orange + teal."
+  },
+  "demo": {
+    "business": "Crux Yard Climbing",
+    "person": "Ethan Koh",
+    "title": "Gym Manager"
+  }
+}

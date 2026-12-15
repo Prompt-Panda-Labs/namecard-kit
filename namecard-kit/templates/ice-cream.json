@@ -1,0 +1,67 @@
+{
+  "id": "ice-cream",
+  "name": "Ice cream / gelato",
+  "group": "Food & drink",
+  "keywords": [
+    "ice cream",
+    "gelato",
+    "dessert",
+    "soft serve",
+    "sorbet"
+  ],
+  "mood": "sweet, pastel, joyful",
+  "brand": {
+    "colors": {
+      "primary": "#F472B6",
+      "secondary": "#38BDF8",
+      "dark": "#1F1524",
+      "light": "#FFF7FB"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Small-batch scoops, local flavours",
+    "lines": [
+      "Pandan · Gula melaka · Durian · Teh tarik"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to ask about party tubs for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Flavours today",
+        "icon": "link"
+      },
+      {
+        "label": "Party tubs",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Founder & Gelato Maker",
+      "Shop Lead"
+    ],
+    "tips": "Pastel paper theme first."
+  },
+  "demo": {
+    "business": "Scoop Lane Gelato",
+    "person": "Nadia Ismail",
+    "title": "Founder & Gelato Maker"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "music-school",
+  "name": "Music / art school",
+  "group": "Education",
+  "keywords": [
+    "music school",
+    "piano",
+    "guitar",
+    "art class",
+    "drawing",
+    "violin"
+  ],
+  "mood": "creative, warm, encouraging",
+  "brand": {
+    "colors": {
+      "primary": "#7C2D12",
+      "secondary": "#0E7490",
+      "dark": "#160F0C",
+      "light": "#FFF9F3"
+    }
+  },
+  "design": {
+    "themes": [
+      "paper",
+      "gradient",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Every child is an artist",
+    "lines": [
+      "Piano · Guitar · Drawing · Exam prep"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like a trial lesson for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Trial lesson",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Principal",
+      "Music Teacher",
+      "Art Teacher"
+    ],
+    "tips": ""
+  },
+  "demo": {
+    "business": "Harmony Hall Studio",
+    "person": "Ms Clara Tan",
+    "title": "Principal"
+  }
+}

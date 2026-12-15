@@ -1,0 +1,63 @@
+{
+  "id": "cleaning-laundry",
+  "name": "Cleaning / laundry",
+  "group": "Home services",
+  "keywords": [
+    "laundry",
+    "dry cleaning",
+    "home cleaning",
+    "part-time cleaner",
+    "deep clean"
+  ],
+  "mood": "fresh, crisp, trustworthy",
+  "brand": {
+    "colors": {
+      "primary": "#0891B2",
+      "secondary": "#A3E635",
+      "dark": "#071519",
+      "light": "#F2FBFD"
+    }
+  },
+  "design": {
+    "themes": [
+      "gradient",
+      "paper",
+      "midnight"
+    ]
+  },
+  "back": {
+    "heading": "Fresh, folded, delivered",
+    "lines": [
+      "Wash & fold · Dry cleaning · Free pick-up"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to schedule a pick-up "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Schedule a pick-up",
+        "icon": "calendar"
+      },
+      {
+        "label": "Price list",
+        "icon": "link"
+      },
+      {
+        "label": "Reviews",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Owner",
+      "Operations Manager"
+    ],
+    "tips": ""
+  },
+  "demo": {
+    "business": "Fresh Fold Laundry",
+    "person": "Wendy Lee",
+    "title": "Owner"
+  }
+}

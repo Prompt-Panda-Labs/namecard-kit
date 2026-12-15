@@ -1,0 +1,70 @@
+{
+  "id": "meal-prep",
+  "name": "Healthy meal prep / protein delivery",
+  "group": "Food & drink",
+  "keywords": [
+    "meal prep",
+    "protein",
+    "gym food",
+    "healthy delivery",
+    "macro",
+    "bulking",
+    "clean eating",
+    "bento"
+  ],
+  "mood": "strong, clean, performance",
+  "brand": {
+    "colors": {
+      "primary": "#059669",
+      "secondary": "#0EA5E9",
+      "dark": "#08130F",
+      "light": "#F2FBF7"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Macros counted. Flavour kept.",
+    "lines": [
+      "High-protein meals · Weekly plans · Islandwide delivery"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to start a meal plan for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Weekly menu",
+        "icon": "link"
+      },
+      {
+        "label": "Subscribe",
+        "icon": "shop"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "TikTok",
+        "icon": "tiktok"
+      }
+    ],
+    "titles": [
+      "Founder & Nutrition Coach",
+      "Head Chef"
+    ],
+    "tips": "Dark, sporty midnight theme first."
+  },
+  "demo": {
+    "business": "Lean Plate Kitchen",
+    "person": "Marcus Tan",
+    "title": "Founder & Nutrition Coach"
+  }
+}

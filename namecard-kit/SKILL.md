@@ -6,6 +6,8 @@ license: MIT
 
 # namecard-kit
 
+Works for any small business: cafés, bakeries, bubble tea and matcha bars, salons, nail and lash studios, spas, gyms, padel and pickleball clubs, swim and tuition schools, pet groomers and breeders, boutiques, luxury consignment, property agents, contractors, freelancers and more. `templates/` holds 44 starting points for popular Singapore small-business categories (`templates/INDEX.md`).
+
 Builds three deliverables per person, in the user's brand:
 
 1. **Printable name cards**: one-sided or front + back, in three themes generated from the brand kit (`midnight`, `gradient`, `paper`), as print-ready PDFs (trim + 2 mm bleed, 600 dpi), PNGs and an optional spot-gloss mask.
@@ -16,6 +18,13 @@ Builds three deliverables per person, in the user's brand:
 
 Ask in this order. Group questions into short messages (use AskUserQuestion or a numbered list where available), ask only for what you don't already have, and repeat the answers back in one line before moving on. Never invent contact details.
 
+0. **Business type.** First ask: "What kind of business is this?" (e.g. café, bubble tea, nail salon, tuition centre, pet grooming, padel club). Match the answer against `templates/INDEX.md` (names and keywords; read the matching `templates/<id>.json`).
+   - **Match:** say which template you'll start from (name, mood, palette in words) and set `"template": "<id>"` in the config. It fills in colours, theme order, the back heading and lines and the WhatsApp opener; anything the owner gives you later (their own brand colours, their own back text) wins. Use its `suggest` block to offer QR codes, links and job titles in steps 3, 4 and 7, and follow its `tips`.
+   - **Close but not exact** (e.g. "durian delivery" -> `fast-food` or `ice-cream`): suggest the nearest one or two templates and let them pick.
+   - **No match** (a business you have no template or context for): don't guess the style. Ask them to choose:
+     a) share 1-3 reference links: their own website or socials, or businesses in the same trade whose look they like; or
+     b) let you research it: with their OK, search the web for that kind of business (in their city), look at a handful of real examples, and come back with a short style brief: 2-3 palette options as hex, mood words, theme order, a back heading and lines, and the QR codes and socials that trade relies on. Don't copy any one business's logo, name or artwork; take only general style cues.
+     Then use the closest template (or `consultant`) as the base and override `brand.colors`, `design.themes` and `back` from the brief, and confirm it with them.
 1. **Sides.** "Is this a two-sided card (front and back) or a one-sided card?" -> `print.sides`: `double` | `single`.
 2. **The people.** For each employee: full name as it should be printed, job title, email, phone number with country code. Ask if the number takes WhatsApp (if not, the WhatsApp button is hidden). Optional: a photo (see "Photos" below) and a nickname/alias.
 3. **Front of the card.** Check what else goes on the front: the website (default yes), extra lines such as an address or licence number (`front.extra`), and whether any QR codes should be printed on the front (`front.qr`, up to 2), e.g. "save my contact", the live digital card, the website, a menu or booking link. On one-sided cards suggest a save-contact QR on the front (it is added by default unless they say no).
@@ -96,6 +105,7 @@ Per person in `output/<slug>/`:
 | `back.heading`, `back.lines` | Heading line and extra text lines (services, hours, address). |
 | `back.qr` | Up to 4 QR codes (same forms as `front.qr`). Default: website + `links`. `[]` = logo-led back. |
 | `back.show_website` | Website footer on the back (default true). |
+| `template` | Business template id from `templates/INDEX.md` (e.g. `bubble-tea`, `nails`, `tuition`). Fills in colours, theme order, back text and the WhatsApp opener; the config's own values win. |
 | `design.themes` | Order of preference of `midnight`, `gradient`, `paper`. |
 | `brand.colors.accent` | Optional glow colour in the corner of the gradient stage (default: secondary mixed with a warm pink). |
 | `design.grid` | Faint background grid on the card on/off (default off). |

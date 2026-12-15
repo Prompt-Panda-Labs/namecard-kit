@@ -1,0 +1,65 @@
+{
+  "id": "consultant",
+  "name": "Consultant / freelancer / solopreneur",
+  "group": "Professional",
+  "keywords": [
+    "consultant",
+    "freelancer",
+    "solopreneur",
+    "coach",
+    "designer",
+    "marketing",
+    "agency"
+  ],
+  "mood": "clean, confident, personal",
+  "brand": {
+    "colors": {
+      "primary": "#2563EB",
+      "secondary": "#7C3AED",
+      "dark": "#0B1020",
+      "light": "#F8FAFC"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Let's build something good",
+    "lines": [
+      "Strategy · Design · Workshops"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to chat about "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a call",
+        "icon": "calendar"
+      },
+      {
+        "label": "LinkedIn",
+        "icon": "linkedin"
+      },
+      {
+        "label": "Portfolio",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Founder",
+      "Principal Consultant"
+    ],
+    "tips": "The generic default."
+  },
+  "demo": {
+    "business": "Northstar Studio",
+    "person": "Alex Example",
+    "title": "Founder"
+  }
+}

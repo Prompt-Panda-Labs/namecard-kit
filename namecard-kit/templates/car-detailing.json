@@ -1,0 +1,64 @@
+{
+  "id": "car-detailing",
+  "name": "Car detailing / workshop",
+  "group": "Home services",
+  "keywords": [
+    "car detailing",
+    "car wash",
+    "car workshop",
+    "coating",
+    "tint",
+    "car grooming"
+  ],
+  "mood": "sleek, glossy, precise",
+  "brand": {
+    "colors": {
+      "primary": "#0F172A",
+      "secondary": "#DC2626",
+      "dark": "#07090D",
+      "light": "#F5F6F8"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Showroom shine, every time",
+    "lines": [
+      "Ceramic coating · Polish · Interior detailing"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like a quote for my car: "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Book a slot",
+        "icon": "calendar"
+      },
+      {
+        "label": "Before & after",
+        "icon": "instagram"
+      },
+      {
+        "label": "Find us",
+        "icon": "map"
+      }
+    ],
+    "titles": [
+      "Owner & Detailer",
+      "Workshop Manager"
+    ],
+    "tips": "Gloss + emboss on dark midnight."
+  },
+  "demo": {
+    "business": "Mirror Finish Auto",
+    "person": "Shawn Lim",
+    "title": "Owner & Detailer"
+  }
+}

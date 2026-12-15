@@ -1,0 +1,65 @@
+{
+  "id": "social-mixer",
+  "name": "Social mixers & events",
+  "group": "Events",
+  "keywords": [
+    "social mixer",
+    "networking",
+    "events",
+    "singles",
+    "speed dating",
+    "community",
+    "meetup"
+  ],
+  "mood": "buzzing, inclusive, nightlife",
+  "brand": {
+    "colors": {
+      "primary": "#7C3AED",
+      "secondary": "#F472B6",
+      "dark": "#120B1F",
+      "light": "#FAF7FF"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "gradient",
+      "paper"
+    ]
+  },
+  "back": {
+    "heading": "Come for the event, stay for the people",
+    "lines": [
+      "Monthly mixers · Workshops · Private events"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like to join your next event "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Upcoming events",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      },
+      {
+        "label": "Telegram group",
+        "icon": "link"
+      }
+    ],
+    "titles": [
+      "Founder & Host",
+      "Community Lead"
+    ],
+    "tips": "Nightlife violet; midnight first."
+  },
+  "demo": {
+    "business": "Hello Strangers Club",
+    "person": "Isaac Wong",
+    "title": "Founder & Host"
+  }
+}

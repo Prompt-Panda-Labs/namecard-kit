@@ -1,0 +1,64 @@
+{
+  "id": "catering",
+  "name": "Catering / private dining",
+  "group": "Food & drink",
+  "keywords": [
+    "catering",
+    "buffet",
+    "private chef",
+    "private dining",
+    "events food",
+    "halal catering"
+  ],
+  "mood": "generous, polished, celebratory",
+  "brand": {
+    "colors": {
+      "primary": "#9A3412",
+      "secondary": "#CA8A04",
+      "dark": "#1A120C",
+      "light": "#FFF9F0"
+    }
+  },
+  "design": {
+    "themes": [
+      "midnight",
+      "paper",
+      "gradient"
+    ]
+  },
+  "back": {
+    "heading": "Feeding your best moments",
+    "lines": [
+      "Corporate · Weddings · Home parties"
+    ]
+  },
+  "digital": {
+    "whatsapp_text": "Hi! I'd like a catering quote for "
+  },
+  "suggest": {
+    "qr_and_links": [
+      {
+        "label": "Menus",
+        "icon": "link"
+      },
+      {
+        "label": "Get a quote",
+        "icon": "calendar"
+      },
+      {
+        "label": "Instagram",
+        "icon": "instagram"
+      }
+    ],
+    "titles": [
+      "Founder & Chef",
+      "Events Manager"
+    ],
+    "tips": "Gold accent; quote QR."
+  },
+  "demo": {
+    "business": "Long Table Catering",
+    "person": "Farah Hassan",
+    "title": "Founder & Chef"
+  }
+}
