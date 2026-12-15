@@ -43,7 +43,7 @@
   "back": {
     "heading": "One line about what you do",
     "lines": [
-      "Services \u00b7 Opening hours \u00b7 Address"
+      "Services · Opening hours · Address"
     ]
   },
   "links": [
@@ -66,9 +66,7 @@
       "midnight",
       "gradient",
       "paper"
-    ],
-    "window_style": "hud",
-    "window_label": "No. {n}"
+    ]
   },
   "digital": {
     "theme": "midnight",

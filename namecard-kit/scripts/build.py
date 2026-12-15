@@ -61,6 +61,7 @@ def contrast(a, b):
 # ---------- themes, generated from the four brand colours ----------
 def make_themes(c):
     P, S, D, L = c["primary"], c["secondary"], c["dark"], c["light"]
+    A = c["accent"]
     pl, sl = mix(P, "#FFFFFF", .45), mix(S, "#FFFFFF", .45)
     grad_mid = mix(P, S, .5)
     # gradient theme: white ink unless the brand gradient is too light for it
@@ -74,7 +75,7 @@ def make_themes(c):
             "ink": L, "ink_soft": mix(L, D, .22), "ink_back": g_ink,
             "accent": f"linear-gradient(90deg,{pl},{sl})", "rule": f"linear-gradient(90deg,{P},{S})",
             "grid": rgba(L, .045), "logo": "light", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 6mm {rgba(S,.5)}", "win": (P, S), "page_bg": D, "back_logo": "light" if g_ink == "#FFFFFF" else "dark",
+            "glow": f"0 0 6mm {rgba(S,.5)}", "win": (P, S), "hot": A, "page_bg": D, "back_logo": "light" if g_ink == "#FFFFFF" else "dark",
         },
         "gradient": {
             "label": "Brand Gradient",
@@ -84,7 +85,7 @@ def make_themes(c):
             "accent": f"linear-gradient(90deg,{g_ink},{mix(S, g_ink, .75)})",
             "rule": f"linear-gradient(90deg,{rgba(g_ink,.9)},{rgba(g_ink,.2)})",
             "grid": rgba(g_ink, .06), "logo": "light" if g_ink == "#FFFFFF" else "dark", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 5mm {rgba(D,.35)}", "win": (mix(D, P, .25), mix(D, S, .45)), "page_bg": D, "back_logo": "light",
+            "glow": f"0 0 5mm {rgba(D,.35)}", "win": (mix(D, P, .35), mix(D, S, .2)), "hot": A, "page_bg": D, "back_logo": "light",
         },
         "paper": {
             "label": "Paper",
@@ -93,7 +94,7 @@ def make_themes(c):
             "ink": mix(D, P, .08), "ink_soft": mix(D, L, .38), "ink_back": mix(D, P, .08),
             "accent": f"linear-gradient(90deg,{P},{S})", "rule": f"linear-gradient(90deg,{P},{S})",
             "grid": rgba(P, .06), "logo": "dark", "qr_dark": D, "tile_bg": "#FFFFFF",
-            "glow": f"0 0 0 .25mm {rgba(P,.28)}", "win": (P, S), "page_bg": L, "back_logo": "dark",
+            "glow": f"0 0 0 .25mm {rgba(P,.28)}", "win": (P, S), "hot": A, "page_bg": L, "back_logo": "dark",
         },
     }
 
@@ -282,8 +283,6 @@ CARD_CSS = """
 .contacts div{display:flex;align-items:center;gap:1.4mm;white-space:nowrap}
 .contacts svg{width:2.6mm;height:2.6mm;flex:none;color:var(--ink_soft)}
 .cwin{position:absolute;right:0;bottom:0;width:42mm;height:calc(var(--bleed) + var(--win_h));filter:drop-shadow(var(--glow))}
-.scanline{position:absolute;right:var(--bleed);width:39mm;bottom:calc(var(--bleed) + 14mm);height:2.4mm;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(255,255,255,.25) 45%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.25) 55%,transparent);mix-blend-mode:screen}
 .popwrap{position:absolute;right:0;bottom:0;width:42mm;height:100%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .popout{height:calc(var(--bleed) + var(--pop_h));width:auto;max-width:48mm;object-fit:contain;object-position:bottom;display:block;
   filter:drop-shadow(0 1.2mm 1.2mm rgba(0,0,0,.45)) drop-shadow(0 0 3mm var(--pop_glow))}
@@ -359,48 +358,55 @@ def theme_vars(t, W, H, bleed, safe, n_qr, p):
     return ";".join(f"{k}:{val}" for k, val in v.items())
 
 
-def window_svg(t, uid, H, mode, label, mark_html, photo_uri=None, mono="", hud=True, lift=False):
+def backdrop_defs(uid, a, b, hot, cx, cy, w, h):
+    """Gradient stage behind the person: a rich three-stop brand gradient, a cool glow in the top-left corner,
+    a warm accent glow in the bottom-right corner and a soft halo behind the head. No lines or fine patterns,
+    so it prints cleanly (they fill in on press) and reads well as a raised, embossed panel."""
+    mid = mix(a, b, .5)
+    cool, halo = mix(a, "#FFFFFF", .35), mix(mix(a, b, .5), "#FFFFFF", .82)
+    r = max(w, h)
+    return (f'<linearGradient id="bg{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/>'
+            f'<stop offset=".55" stop-color="{mid}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+            f'<radialGradient id="co{uid}" cx="{w * .05:.0f}" cy="{h * .04:.0f}" r="{r * .6:.0f}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{cool}" stop-opacity=".7"/><stop offset="1" stop-color="{cool}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="ho{uid}" cx="{w * .97:.0f}" cy="{h * .98:.0f}" r="{r * .66:.0f}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{hot}" stop-opacity=".85"/><stop offset="1" stop-color="{hot}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="li{uid}" cx="{cx}" cy="{cy}" r="{r * .4:.0f}" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{halo}" stop-opacity=".75"/><stop offset=".45" stop-color="{halo}" stop-opacity=".32"/>'
+            f'<stop offset="1" stop-color="{halo}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="ed{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>')
+
+
+def backdrop_fill(uid, w, h):
+    return "".join(f'<rect width="{w}" height="{h}" fill="url(#{k}{uid})"/>' for k in ("bg", "co", "ho", "li"))
+
+
+def window_svg(t, uid, H, mode, label, mark_html, photo_uri=None, mono="", lift=False):
     """The coloured window on the right of the front. Card geometry: 42 mm wide, (H - 8) mm tall plus bleed,
     SVG units are 0.1 mm. Holds the pop-out cutout (popout), the photo itself (framed) or a monogram (monogram)."""
     wh = int((H - 8 + 2) * 10)  # window height incl. 2 mm bleed, in 0.1 mm
     a, b = t["win"]
-    hud1, hud2 = "#FFFFFF", "rgba(255,255,255,.62)"
-    cx, cy = 200, int(wh * .42)
+    cx, cy = 225, int(wh * .40)
     path = f"M40,0 H420 V{wh} H90 L0,{wh-90} V40 Z"
-    rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{hud2}" stroke-width="{w}" stroke-dasharray="{d}"/>'
-                    for r, w, d in ((80, 1.4, "none"), (130, 1.2, "6 5"), (185, 1.3, "none"), (240, 1.1, "2 6")))
-    extra = ""
-    if hud:
-        extra += "".join(f'<line x1="{cx}" y1="{cy-250}" x2="{cx}" y2="{cy-238}" stroke="{hud1}" stroke-width="1.5" transform="rotate({k*10} {cx} {cy})"/>' for k in range(36))
-        extra += (f'<path d="M{cx},{cy} L{cx+250},{cy} A250,250 0 0 0 {cx+177},{cy-177} Z" fill="url(#sw{uid})" transform="rotate(-20 {cx} {cy})"/>'
-                  f'<line x1="0" y1="{cy}" x2="420" y2="{cy}" stroke="{hud2}" stroke-width="1"/><line x1="{cx}" y1="0" x2="{cx}" y2="{wh}" stroke="{hud2}" stroke-width="1"/>')
     body = ""
     if mode == "framed" and photo_uri:
         body = (f'<image href="{photo_uri}" x="0" y="0" width="420" height="{wh}" preserveAspectRatio="xMidYMid slice"/>'
                 f'<rect width="420" height="{wh}" fill="url(#ph{uid})"/>')
-        rings = extra = ""
     elif mode == "monogram":
         fs = (150 if len(mono) <= 2 else 118) if not lift else 104
         my = cy if not lift else int(wh * .3)
         body = (f'<text x="{cx}" y="{my}" text-anchor="middle" dominant-baseline="central" font-family="H" font-weight="700" '
                 f'font-size="{fs}" letter-spacing="-4" fill="#FFFFFF" fill-opacity=".96">{e(mono)}</text>')
-    lbl = (f'<circle cx="34" cy="35" r="3.6" fill="#FFFFFF"/><text x="44" y="40" font-family="M" font-weight="700" font-size="17" '
-           f'fill="{hud1}" letter-spacing="1">{e(label)}</text>') if label else ""
+    lbl = (f'<text x="40" y="44" font-family="M" font-weight="700" font-size="17" fill="#FFFFFF" fill-opacity=".9" letter-spacing="1">{e(label)}</text>') if label else ""
     return f"""<svg class="cwin" viewBox="0 0 420 {wh}" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <linearGradient id="wg{uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>
- <radialGradient id="rg{uid}" cx="{cx}" cy="{cy}" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <pattern id="gp{uid}" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="1"/></pattern>
- <linearGradient id="sw{uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+ {backdrop_defs(uid, a, b, t["hot"], cx, cy, 420, wh)}
  <linearGradient id="ph{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="{b}" stop-opacity="0"/><stop offset="1" stop-color="{b}" stop-opacity=".55"/></linearGradient>
  <clipPath id="cp{uid}"><path d="{path}"/></clipPath>
 </defs>
-<path d="{path}" fill="url(#wg{uid})"/>
-<g clip-path="url(#cp{uid})">
- <rect width="420" height="{wh}" fill="url(#gp{uid})"/><circle cx="{cx}" cy="{cy}" r="260" fill="url(#rg{uid})"/>
- {rings}{extra}{body}
-</g>
-<path d="{path}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4"/>
+<g clip-path="url(#cp{uid})">{backdrop_fill(uid, 420, wh)}{body}</g>
+<path d="{path}" fill="none" stroke="url(#ed{uid})" stroke-width="3"/>
 {lbl}{mark_html}
 </svg>"""
 
@@ -420,16 +426,13 @@ def logo_html(ctx, t, cls="logo", key="logo", wm="wordmark"):
 def front_html(ctx, p, t, uid, H):
     d = ctx["design"]
     mode = p["_mode"]
-    label = d.get("window_label", "No. {n}").replace("{n}", f"{p['_n']:02d}").upper() if d.get("window_label", "No. {n}") else ""
+    label = d.get("window_label", "").replace("{n}", f"{p['_n']:02d}").upper()
     badge = "" if mode == "popout" else mark_badge(ctx["mark"], ctx["brand_initials"])  # never cover the person
     win = window_svg(t, uid, H, mode, label, badge,
-                     p.get("_photo_uri") if mode == "framed" else None, initials(p["name"]), hud=d.get("window_style", "hud") == "hud",
-                     lift=bool(p["_front_qr"]))
+                     p.get("_photo_uri") if mode == "framed" else None, initials(p["name"]), lift=bool(p["_front_qr"]))
     art = win
     if mode == "popout":
         art += f'<div class="popwrap"><img class="popout" src="{p["_photo_uri"]}" alt=""></div>'
-    if d.get("window_style", "hud") == "hud" and mode != "framed":
-        art += '<div class="scanline"></div>'
     title = p["title"]
     role = e(title) if len(title) + len(ctx['brand']['name']) > 30 or not d.get("org_in_role", True) else f"{e(title)} · {e(ctx['brand']['name'])}"
     tagline = f'<div class="tagline">{e(p["tagline"])}</div>' if p.get("tagline") else ""
@@ -518,36 +521,22 @@ GRID = [True]
 
 
 # ---------- digital card (phone-first, one theme) ----------
-def hero_svg(ctx, p, mode, hud=True):
-    """Landscape window behind the person on the digital card (viewBox 360 x 250)."""
+def hero_svg(ctx, p, mode):
+    """Landscape window behind the person on the digital card (viewBox 360 x 250): the same smooth backdrop."""
     P, S = ctx["colors"]["primary"], ctx["colors"]["secondary"]
-    cx, cy = 180, 140
-    hud1, hud2 = "#FFFFFF", "rgba(255,255,255,.6)"
-    rings = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{hud2}" stroke-width="{w}" stroke-dasharray="{d}"/>'
-                    for r, w, d in ((70, 1.2, "none"), (115, 1.1, "5 5"), (160, 1.2, "none"), (205, 1, "2 6")))
-    extra = ""
-    if hud:
-        extra = ("".join(f'<line x1="{cx}" y1="{cy-215}" x2="{cx}" y2="{cy-205}" stroke="{hud1}" stroke-opacity=".7" stroke-width="1.4" transform="rotate({k*10} {cx} {cy})"/>' for k in range(36))
-                 + f'<g class="sweep"><path d="M{cx},{cy} L{cx+215},{cy} A215,215 0 0 0 {cx+152},{cy-152} Z" fill="url(#hs)"/></g>'
-                 + f'<line x1="0" y1="{cy}" x2="360" y2="{cy}" stroke="{hud2}" stroke-width=".8"/><line x1="{cx}" y1="0" x2="{cx}" y2="250" stroke="{hud2}" stroke-width=".8"/>')
+    cx, cy = 180, 120
     body = ""
     if mode == "framed":
         body = (f'<image href="{p["_photo_uri"]}" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice"/>'
                 f'<rect width="360" height="250" fill="url(#hp)"/>')
-        rings = extra = ""
     elif mode == "monogram":
-        body = (f'<text x="{cx}" y="{cy-6}" text-anchor="middle" dominant-baseline="central" font-family="H" font-weight="700" '
+        body = (f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" dominant-baseline="central" font-family="H" font-weight="700" '
                 f'font-size="118" letter-spacing="-3" fill="#fff" fill-opacity=".96">{e(initials(p["name"]))}</text>')
     return f"""<svg class="hud" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
- <linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{P}"/><stop offset="1" stop-color="{S}"/></linearGradient>
- <radialGradient id="hr" cx="{cx}" cy="{cy}" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <pattern id="hg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width="1"/></pattern>
- <linearGradient id="hs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+<defs>{backdrop_defs("h", P, S, ctx["colors"]["accent"], cx, cy, 360, 250)}
  <linearGradient id="hp" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="{S}" stop-opacity="0"/><stop offset="1" stop-color="{S}" stop-opacity=".5"/></linearGradient>
 </defs>
-<rect width="360" height="250" fill="url(#hw)"/><rect width="360" height="250" fill="url(#hg)"/><circle cx="{cx}" cy="{cy}" r="230" fill="url(#hr)"/>
-{rings}{extra}{body}
+{backdrop_fill("h", 360, 250)}{body}
 </svg>"""
 
 
@@ -556,8 +545,6 @@ html{background:var(--d)}
 body{min-height:100vh;color:var(--l);font-family:B,sans-serif;background:var(--d);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .fx{position:fixed;inset:0;pointer-events:none;z-index:0;
  background:radial-gradient(90% 45% at 0% 0%,color-mix(in srgb,var(--p) 55%,transparent),transparent 70%),radial-gradient(80% 50% at 100% 35%,color-mix(in srgb,var(--s) 45%,transparent),transparent 70%),radial-gradient(80% 40% at 30% 100%,color-mix(in srgb,var(--p) 35%,transparent),transparent 70%)}
-.fx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:22px 22px;
- -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
 main{position:relative;z-index:1;width:min(430px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 32px);display:flex;flex-direction:column;gap:22px}
 header{display:flex;justify-content:center;align-items:center;min-height:24px}
 header img{height:24px;width:auto;max-width:200px;object-fit:contain}
@@ -565,14 +552,8 @@ header .wm{font:700 17px H;letter-spacing:-.01em}
 .hero{position:relative;margin-top:var(--hero_top);aspect-ratio:360/250}
 .win{position:absolute;inset:0;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 24px 60px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--s) 45%,transparent)}
 .hud{width:100%;height:100%;display:block}
-.sweep{transform-origin:180px 140px;animation:spin 6s linear infinite}
 .pop{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:122%;width:auto;max-width:none;
  filter:drop-shadow(0 10px 14px rgba(0,0,0,.5)) drop-shadow(0 0 22px color-mix(in srgb,var(--s) 45%,transparent));-webkit-mask-image:linear-gradient(180deg,#000 92%,transparent);mask-image:linear-gradient(180deg,#000 92%,transparent)}
-.beam{position:absolute;left:0;right:0;height:18px;top:30%;border-radius:28px;pointer-events:none;mix-blend-mode:screen;
- background:linear-gradient(180deg,transparent,rgba(255,255,255,.3) 45%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.3) 55%,transparent);animation:scan 3.6s ease-in-out infinite alternate}
-.corner{position:absolute;width:26px;height:26px;border:0 solid #fff;opacity:.85}
-.c1{top:-10px;left:-10px;border-top-width:2px;border-left-width:2px;border-top-left-radius:10px} .c2{top:-10px;right:-10px;border-top-width:2px;border-right-width:2px;border-top-right-radius:10px}
-.c3{bottom:-10px;left:-10px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:10px} .c4{bottom:-10px;right:-10px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:10px}
 .id{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 h1{font:700 var(--h1) / 1.02 H;letter-spacing:-.03em;text-shadow:0 0 30px color-mix(in srgb,var(--s) 45%,transparent)}
 .al{font:500 18px H;background:linear-gradient(90deg,var(--pl),var(--sl));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -613,14 +594,11 @@ h1{font:700 var(--h1) / 1.02 H;letter-spacing:-.03em;text-shadow:0 0 30px color-
 .face.b{transform:rotateY(180deg)}
 .hint{font:10.5px M;color:var(--muted);letter-spacing:.12em;text-align:center;margin-top:-8px}
 footer{font:10.5px M;color:var(--muted);text-align:center;letter-spacing:.06em}
-@keyframes spin{to{transform:rotate(360deg)}} @keyframes scan{from{top:8%}to{top:88%}}
-@media (prefers-reduced-motion:reduce){.sweep,.beam{animation:none}}
 /* phone wallpaper mode (#wall): one screen, no buttons */
 .wall main{height:100vh;gap:12px;padding-top:26px;padding-bottom:18px;justify-content:space-between}
 .wall .quick,.wall .save,.wall .h2,.wall .links,.wall .stage,.wall .hint,.wall .share p{display:none}
 .wall .hero{margin-top:calc(var(--hero_top) - 14px);width:88%;align-self:center}
 .wall .id{gap:4px} .wall .box{padding:12px 18px 14px;gap:8px} .wall .qr svg{width:188px;height:188px}
-.wall .beam{top:46%;animation:none} .wall .sweep{animation:none;transform:rotate(-25deg)}
 """
 
 
@@ -628,7 +606,6 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
     c = ctx["colors"]
     t = ctx["themes"][ctx["digital_theme"]]
     mode = p["_mode"]
-    hud = ctx["design"].get("window_style", "hud") == "hud"
     qr = qr_svg(vcard_min(p), c["dark"], "m", border=4, light="#FFFFFF")
     wa = re.sub(r"\D", "", str(p.get("whatsapp") if isinstance(p.get("whatsapp"), str) else p["phone"]))
     wa_text = urllib.parse.quote(p.get("whatsapp_text") or ctx["digital"].get("whatsapp_text", "Hi, I'm enquiring about "))
@@ -644,7 +621,6 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
     head_logo = (f'<img src="{ctx["logo_light"]}" alt="{e(ctx["brand"]["name"])}">' if ctx["logo_light"]
                  else f'<span class="wm">{e(ctx["brand"]["name"])}</span>')
     pop = f'<img class="pop" src="{p["_photo_uri"]}" alt="">' if mode == "popout" else ""
-    beam = '<div class="beam"></div>' if hud and mode != "framed" else ""
     icon = ctx["mark"] or ctx["logo_light"] or ""
     cw, ch = W + 2 * bleed, H + 2 * bleed
     flip = (f'<div class="flip" style="width:{cw}mm;height:{ch}mm"><div class="face f">{front}</div>'
@@ -671,8 +647,7 @@ def digital_html(ctx, p, front, back, vcf_href, fonts, W, H, bleed):
 {DIGITAL_CSS}
 </style></head><body><div class="fx"></div><main>
 <header>{head_logo}</header>
-<section class="hero"><div class="win">{hero_svg(ctx, p, mode, hud)}</div>{pop}{beam}
-<i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i></section>
+<section class="hero"><div class="win">{hero_svg(ctx, p, mode)}</div>{pop}</section>
 <section class="id"><h1>{e(p['name'])}</h1>
 {f'<div class="al">{e(p["alias"])}</div>' if p.get('alias') else ''}<div class="rl">{e(p['title'])}</div><div class="og">{e(org)}</div></section>
 <nav class="quick">{quick_html}</nav>
@@ -741,11 +716,12 @@ def main():
 
     brand = cfg["brand"]
     colors = {"primary": "#2563EB", "secondary": "#7C3AED", "dark": "#0B1020", "light": "#F8FAFC", **brand.get("colors", {})}
+    colors.setdefault("accent", mix(colors["secondary"], "#FF2E88", .4))  # warm corner glow in the gradient stage
     logo_l = asset(brand.get("logo_light") or brand.get("logo"))
     logo_d = asset(brand.get("logo_dark") or brand.get("logo"))
     mark = asset(brand.get("mark"))
     design = {"themes": ["midnight", "gradient", "paper"], **cfg.get("design", {})}
-    GRID[0] = design.get("grid", True)
+    GRID[0] = design.get("grid", False)
     digital = cfg.get("digital", {})
     themes = make_themes(colors)
     ctx = {"brand": brand, "colors": colors, "design": design, "digital": digital, "themes": themes,

@@ -112,7 +112,7 @@ flowchart LR
   P[Photos, optional] --> C
   C --> D[build.py<br/>HTML + vCard + QR]
   D --> E[render.mjs<br/>Chrome to PNG + PDF]
-  E --> F[Print PDFs + spot-gloss masks]
+  E --> F[Print PDFs + gloss and emboss masks]
   E --> G[Save-contact QR card]
   E --> H[Digital card + .vcf + wallpaper]
   D --> I[Website folder]
@@ -212,6 +212,7 @@ dist/namecard-kit.zip           the downloadable skill
 
 - **Print shops accept the files as they are:** exact trim + bleed PDFs, artwork to the edge, no white slivers. See [docs/printing.md](docs/printing.md).
 - **Glossy finishes:** a spot-gloss mask is included for "matte card, glossy name" printing.
+- **Embossing:** the person stands on a smooth brand gradient (no fine lines that get lost in print), and an emboss mask is included so the printer can raise the gradient window and figure.
 - **Contacts save properly on iPhone and Android:** vCard 3.0, with the photo and links in the downloadable `.vcf`.
 - **Long names and titles fit:** text wraps or shrinks; the business name drops off long titles automatically.
 - **Any logo shape:** wide, tall or square logos keep their proportions.

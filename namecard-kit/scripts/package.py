@@ -31,7 +31,7 @@ for slug in people:
     zp = dl / f"{slug}-namecards.zip"
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         # print/ holds HTML sources, and the bleed / mask PNGs duplicate the PDFs: leave them out to keep the zip small
-        add_tree(z, out / slug, slug, skip=("print",), drop_suffixes=("-bleed.png", "-spot-gloss-mask.png"))
+        add_tree(z, out / slug, slug, skip=("print",), drop_suffixes=("-bleed.png", "-spot-gloss-mask.png", "-emboss-mask.png"))
     made.append(zp)
 site = out / "site"
 if site.exists():

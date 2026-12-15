@@ -23,8 +23,8 @@ Ask in this order. Group questions into short messages (use AskUserQuestion or a
 5. **Brand kit.** Logo files (a version for dark and for light backgrounds if they have them, any shape), an optional square icon/mark, brand colours (at least primary + secondary as hex; if they only have a logo, read the colours from it and confirm), fonts if they have brand font files, card size/country (default Singapore 90 x 54 mm; `us`, `eu`, `jp`, `au` or custom), and a one-line tagline.
 6. **Style references (optional).** Ask whether they want to share style references: attached images or PDFs, existing cards, brand guidelines, or links to documents or websites. Study them and emulate the style as closely as the template allows, then say which settings you chose and why:
    - colours -> `brand.colors` (primary, secondary, dark, light); typography -> `brand.fonts` (if they supply files) and theme choice
-   - calm, minimal or corporate -> `design.window_style: "clean"`, `design.grid: false`, `paper` theme first
-   - techy, bold or nightlife -> `window_style: "hud"`, `midnight` first; colourful or playful -> `gradient` first
+   - calm, minimal or corporate -> `paper` theme first; techy, bold or nightlife -> `midnight` first; colourful or playful -> `gradient` first
+   - the stage behind the person is always a smooth brand gradient (no target rings or HUD graphics); set `brand.colors.accent` to choose its warm corner glow
    - order of `design.themes` = order of preference; drop themes that clash with the references
    If a reference needs something the template can't do (e.g. a vertical card or a foil pattern), say so plainly and offer the closest option.
 7. **Socials for the live card.** Ask which to include: LinkedIn (personal or company), Instagram, YouTube, TikTok, Facebook, X, booking link, online shop, Google Maps. Include only the ones they pick (`links`, or per-person `links`).
@@ -66,7 +66,7 @@ Per person in `output/<slug>/`:
 
 | Deliverable | Files |
 | --- | --- |
-| Printable cards | `pdf/<theme>-front.pdf` (+ `-back.pdf` when two-sided), `pdf/<theme>-front-spot-gloss-mask.pdf`, `png/` |
+| Printable cards | `pdf/<theme>-front.pdf` (+ `-back.pdf` when two-sided), `pdf/<theme>-front-spot-gloss-mask.pdf`, `pdf/<theme>-front-emboss-mask.pdf`, `png/` |
 | Digital card to carry | `preview/wallpaper-iphone.png`, `preview/wallpaper-android.png`, `pdf/<theme>-contact-qr.pdf` |
 | Live digital card | `digital/index.html` + `<slug>.vcf` (works offline), and the hosting copy in `output/site/card/<slug>/` |
 
@@ -74,7 +74,7 @@ Per person in `output/<slug>/`:
 
 - **Google Drive:** create or reuse the folder they named, one subfolder per person, and upload the PDFs, wallpapers, `.vcf` and `digital/index.html` (keep file types; don't convert). Per-person zips are often 15-25 MB because of the 600 dpi PNGs, so upload individual files when a connector has a per-file size limit.
 - **Downloads folder:** if you can reach their computer, copy `output/downloads/` there (`--copy-to`); otherwise attach the zips for them to download.
-- Tell them: send `<theme>-front.pdf` (+ `-back.pdf`) to the printer and ask for a CMYK proof (files are RGB); add the spot-gloss mask only for gloss-on-matte printing; set the wallpaper as a lock screen so people can scan it; put the live card link in their email signature or on an NFC tag.
+- Tell them: send `<theme>-front.pdf` (+ `-back.pdf`) to the printer and ask for a CMYK proof (files are RGB); add the spot-gloss mask only for gloss-on-matte printing and the emboss mask only if they want the gradient window raised; set the wallpaper as a lock screen so people can scan it; put the live card link in their email signature or on an NFC tag.
 
 ## Config reference
 
@@ -97,9 +97,9 @@ Per person in `output/<slug>/`:
 | `back.qr` | Up to 4 QR codes (same forms as `front.qr`). Default: website + `links`. `[]` = logo-led back. |
 | `back.show_website` | Website footer on the back (default true). |
 | `design.themes` | Order of preference of `midnight`, `gradient`, `paper`. |
-| `design.window_style` | `hud` (rings, ticks, scan line) or `clean` (rings only). |
-| `design.grid` | Fine background grid on/off (default on). |
-| `design.window_label` | Small window label, `{n}` = team position (default `No. {n}`; `""` hides it). |
+| `brand.colors.accent` | Optional glow colour in the corner of the gradient stage (default: secondary mixed with a warm pink). |
+| `design.grid` | Faint background grid on the card on/off (default off). |
+| `design.window_label` | Optional small label in the gradient window, `{n}` = team position (default none). |
 | `design.org_in_role` | Add " · Business" after short titles (default true). |
 | `digital.theme` | Theme of the live card (default: first theme). |
 | `digital.base_url` | Where the live cards will be hosted, e.g. `https://theirdomain.com/card`. |

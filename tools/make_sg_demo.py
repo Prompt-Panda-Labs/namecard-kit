@@ -30,7 +30,7 @@ cafe = {
         {"label": "Order beans", "icon": "shop", "url": f"https://{d}/order"},
         {"label": "Find us", "icon": "map", "url": f"https://{d}/map"},
     ],
-    "design": {"themes": ["midnight", "gradient", "paper"], "window_style": "hud"},
+    "design": {"themes": ["midnight", "gradient", "paper"]},
     "digital": {"theme": "midnight", "whatsapp": True, "whatsapp_text": "Hi! I'm enquiring about ", "base_url": f"https://{d}/card"},
 }
 aircon = {
@@ -40,7 +40,7 @@ aircon = {
     "print": {"sides": "double", "size": "sg"},
     "back": {"heading": "Cool homes, honest quotes", "lines": ["Servicing · Chemical wash · Installation · Gas top-up", "HDB, condo & landed · Same-week appointments"], "qr": []},
     "links": [{"label": "Book a visit", "icon": "calendar", "url": "https://breezeway.example/book"}],
-    "design": {"themes": ["midnight", "gradient", "paper"], "window_style": "clean", "grid": False},
+    "design": {"themes": ["midnight", "gradient", "paper"]},
     "digital": {"theme": "midnight"},
 }
 florist = {
@@ -53,7 +53,7 @@ florist = {
               "extra": [{"icon": "map", "text": "7 Orchid Lane #01-02"}]},
     "links": [{"label": "Instagram", "icon": "instagram", "url": "https://orchidlane.example/instagram"},
               {"label": "Shop", "icon": "shop", "url": "https://orchidlane.example/shop"}],
-    "design": {"themes": ["paper", "gradient", "midnight"], "window_style": "clean"},
+    "design": {"themes": ["paper", "gradient", "midnight"]},
     "digital": {"theme": "midnight"},
 }
 ex = R / "namecard-kit" / "examples"

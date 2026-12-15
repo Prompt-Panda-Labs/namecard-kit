@@ -1,4 +1,4 @@
-// Render every built card kit: 600 dpi PNGs, print-ready PDFs (trim + bleed), spot-gloss masks,
+// Render every built card kit: 600 dpi PNGs, print-ready PDFs (trim + bleed), spot-gloss and emboss masks,
 // preview sheets, phone screenshots and a phone wallpaper.
 // Usage: node scripts/render.mjs [outputDir] [--preview]   Needs: npm i playwright  (uses local Chrome if present)
 // --preview: quick design check (150 dpi previews + digital card screenshots, no print files) to show before the final render.
@@ -24,6 +24,11 @@ const MASK_CSS = `.card *{visibility:hidden}
   .name{color:#000!important}
   .alias{background:none!important;-webkit-text-fill-color:#000!important;color:#000!important}
   .popout{filter:brightness(0)!important}`;
+// Emboss / raised-print mask: 100% black = raised. The gradient window behind the person plus the pop-out figure.
+const EMBOSS_CSS = `.card *{visibility:hidden}
+  .card{background:#fff!important}
+  .cwin,.cwin *,.popout{visibility:visible!important}
+  .cwin,.popout{filter:brightness(0)!important}`;
 const DESK = 'background:radial-gradient(80% 90% at 50% 0%,#1b2340,#0b0f1c);font-family:sans-serif';
 const cap = 'color:#94a3b8;font:13px monospace;margin-top:14px;letter-spacing:.15em';
 
@@ -61,6 +66,12 @@ for (const slug of people) {
         const maskPng = path.join(out, 'png', `${t}-front-spot-gloss-mask.png`);
         await page.screenshot({ path: maskPng, clip: full });
         shots.push([`${t}-front-spot-gloss-mask`, maskPng]);
+        await page.reload();
+        await page.evaluate(() => document.fonts.ready);
+        await page.addStyleTag({ content: EMBOSS_CSS });
+        const embPng = path.join(out, 'png', `${t}-front-emboss-mask.png`);
+        await page.screenshot({ path: embPng, clip: full });
+        shots.push([`${t}-front-emboss-mask`, embPng]);
       }
     }
   }

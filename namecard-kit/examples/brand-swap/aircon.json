@@ -42,9 +42,7 @@
       "midnight",
       "gradient",
       "paper"
-    ],
-    "window_style": "clean",
-    "grid": false
+    ]
   },
   "digital": {
     "theme": "midnight"
